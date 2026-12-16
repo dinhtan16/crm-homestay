@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from './NavigationProgress';
 import { ArrowUpRight, Clock } from 'lucide-react';
 import { Badge } from './ui/card';
 export default function ArticleCard({ article }) {

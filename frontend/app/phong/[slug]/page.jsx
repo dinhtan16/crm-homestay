@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '../../../src/components/NavigationProgress';
 import { notFound } from 'next/navigation';
 import { MapPin, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { rooms } from '../../../src/data/content';

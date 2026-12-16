@@ -1,6 +1,6 @@
 # MyStay — Next.js
 
-Frontend homestay với Next.js App Router, Google Sans self-host, tông cam nhẹ, container 1440px, banner full width, header kính mờ và Lenis (tôn trọng giảm chuyển động).
+Frontend homestay với Next.js App Router, Google Sans self-host, tông cam nhẹ, container 1440px, banner full width, header Glisse Glass `variant="clear"` và Lenis (tôn trọng giảm chuyển động).
 
 ## Chạy từ thư mục gốc repo
 
@@ -40,3 +40,13 @@ Có title/description/canonical riêng từng trang, Open Graph, Twitter card, �
 Đây là frontend trải nghiệm: phòng, tiện nghi, giá và nội dung lưu trú là dữ liệu mẫu; ảnh Unsplash là ảnh minh họa. Bản đồ OpenStreetMap dùng tọa độ trung tâm điểm đến, không phải vị trí cơ sở. Link chỉ đường Google Maps cũng đi đến khu vực đó.
 
 Chưa có database, CMS, đăng nhập, API tồn phòng, gửi yêu cầu đến chủ nhà, gửi email hoặc thanh toán. Dự định lưu trú, yêu thích và bản nháp lời nhắn chỉ lưu ở trình duyệt, không xác nhận/giữ phòng. Tổng giá chỉ gồm giá mẫu mỗi đêm, chưa tính thuế/phụ phí.
+
+## Motion, carousel và trạng thái tải
+
+- Header dùng `Glass` từ package chính thức `glisse`, variant `clear`, không co giãn toàn header khi bấm. Mobile và chế độ giảm chuyển động tắt khúc xạ nặng; hệ thống giảm độ trong suốt có nền thay thế.
+- Carousel custom theo cấu trúc shadcn, dùng Embla: vuốt tay, bàn phím, nút trước/sau, chỉ báo vị trí. Có ở phòng nổi bật, tin tức trang chủ và gallery phòng; không tự chạy.
+- Accordion animate chiều cao Radix; popover, select, dialog và panel mobile có motion mở/đóng ngắn. Kết quả lọc/phân trang thay đổi chiều cao qua ResizeObserver để dịch chuyển mềm hơn.
+- Khung ảnh, nút lưu, bộ đếm và bảng tính giá giữ kích thước. Popup khóa cuộn dùng scrollbar ổn định. Mobile dùng font input 16px để tránh trình duyệt tự zoom.
+- `loading.jsx` riêng cho trang chủ, giới thiệu, danh sách/chi tiết phòng, danh sách/chi tiết tin tức; skeleton và chỉ báo pending theo trạng thái Next.js thật. Trang đã prefetch có thể mở ngay, không tạo thời gian chờ giả.
+- Phần “Ít lịch trình. Nhiều khoảnh khắc.” dùng ảnh vòm, bưu thiếp chồng lớp và palette sage/sky/vàng nhạt. Footer xanh rừng đậm với lời mời màu cam đào.
+- CSS và carousel tôn trọng `prefers-reduced-motion`.

@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from './NavigationProgress';
 import { ArrowUpRight, Heart, MapPin, BedDouble, Users } from 'lucide-react';
 import { useFavorites } from './SiteShell';
 import { Button } from './ui/button';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '../../src/components/NavigationProgress';
 import { ArrowUpRight } from 'lucide-react';
 import { articles } from '../../src/data/content';
 import { pageMetadata } from '../../src/lib/metadata';

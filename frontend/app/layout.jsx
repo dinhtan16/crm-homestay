@@ -1,7 +1,9 @@
 import 'lenis/dist/lenis.css';
 import 'react-day-picker/style.css';
+import 'glisse/styles.css';
 import '../src/style.css';
 import localFont from 'next/font/local';
+import { NavigationProvider } from '../src/components/NavigationProgress';
 import SiteShell from '../src/components/SiteShell';
 
 const googleSans = localFont({ src: '../src/fonts/GoogleSansVariable.ttf', variable: '--font-google-sans', display: 'swap', weight: '100 900' });
@@ -22,5 +24,5 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title, description, images: ['/opengraph-image'] },
 };
 export default function RootLayout({ children }) {
-  return <html lang="vi" className={googleSans.variable}><body><SiteShell>{children}</SiteShell></body></html>;
+  return <html lang="vi" className={googleSans.variable}><body><NavigationProvider><SiteShell>{children}</SiteShell></NavigationProvider></body></html>;
 }
