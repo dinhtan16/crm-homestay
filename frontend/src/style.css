@@ -3129,7 +3129,6 @@ h2 {
     position: static;
     max-height: none;
     overflow: visible;
-    grid-row: 1;
   }
   .booking-planner form {
     display: grid;
