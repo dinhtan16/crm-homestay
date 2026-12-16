@@ -24,7 +24,7 @@
 
 /* Floating liquid-glass header over the full-bleed banner. */
 .site-header{
-  position:fixed;top:18px;left:24px;right:24px;z-index:15;
+  position:fixed;top:18px;left:50%;right:auto;transform:translateX(-50%);width:min(1440px,calc(100% - 48px));z-index:15;
   height:82px;max-width:none;margin:0;padding:0 clamp(24px,3.5vw,64px);
   isolation:isolate;border:1px solid rgba(255,255,255,.72);border-radius:28px;
   background:rgba(255,249,243,.94);
@@ -42,9 +42,9 @@
 .site-header .mobile-menu{min-width:44px;min-height:44px;align-items:center;justify-content:center;border-radius:50%}
 .hero{width:100%;border-radius:0}.hero .shade{background:linear-gradient(90deg,rgba(20,28,17,.66),rgba(20,28,17,.08) 85%)}
 .hero .vertical-note{top:160px}.stays{scroll-margin-top:120px}#story,#journal{scroll-margin-top:120px}
-@media(max-width:1000px){.site-header{left:18px;right:18px;padding:0 24px;gap:20px}.site-header nav{gap:18px}.site-header .logo{font-size:36px}}
+@media(max-width:1000px){.site-header{width:calc(100% - 36px);padding:0 24px;gap:20px}.site-header nav{gap:18px}.site-header .logo{font-size:36px}}
 @media(max-width:800px){
-  .site-header{top:12px;left:12px;right:12px;height:70px;padding:0 18px;border-radius:22px;gap:12px}
+  .site-header{top:12px;width:calc(100% - 24px);height:70px;padding:0 18px;border-radius:22px;gap:12px}
   .site-header .logo{font-size:32px}.site-header .saved{margin-left:auto}.site-header .saved span{font-size:12px}
   .site-header .mobile-menu{display:flex;background:rgba(255,255,255,.4)}
   .site-header nav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:1;padding:16px 22px;gap:4px;flex-direction:column;border-radius:20px;border:1px solid rgba(255,255,255,.85);background:#fff7ef;box-shadow:0 14px 32px #3b271e1a}
@@ -53,3 +53,31 @@
 }
 @media(prefers-reduced-motion:reduce){.site-header nav a{transition:none}}
 @media(prefers-reduced-transparency:reduce){.site-header{background:#fff9f3;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Shared 1440px content container; the hero remains full bleed. */
+:root{--container-width:1440px;--page-gutter:48px}
+.search{width:min(var(--container-width),calc(100% - var(--page-gutter)*2));max-width:var(--container-width);margin-left:auto;margin-right:auto}
+.stays{width:min(var(--container-width),calc(100% - var(--page-gutter)*2));margin-inline:auto;padding-left:0;padding-right:0}
+.slow{width:min(var(--container-width),calc(100% - var(--page-gutter)*2));margin-inline:auto}
+.intro,.closing{max-width:var(--container-width);margin-inline:auto}
+footer{width:min(var(--container-width),calc(100% - var(--page-gutter)*2));max-width:var(--container-width);margin-inline:auto}
+
+/* shadcn-style Button / Popover / Calendar, customized for MyStay. */
+.ui-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:500;border-radius:10px;transition:background .15s,color .15s;white-space:nowrap}
+.ui-button:disabled{pointer-events:none;opacity:.5}.ui-button-default{background:#b85b32;color:#fff}.ui-button-outline{background:#fffcf8;border:1px solid #ead9cb}.ui-button-ghost{background:transparent}.ui-button-ghost:hover{background:#f8e9dc}.ui-button-md{min-height:40px;padding:8px 12px}.ui-button-icon{width:40px;height:40px}
+.search>.date-field{min-width:0;padding:0 20px;border-right:1px solid #ead9cb}
+.date-label{font-size:11px;letter-spacing:1.25px;line-height:1.4;font-weight:700;text-transform:uppercase;color:#796051}
+.date-trigger{width:100%;min-height:34px;padding:4px 0;border-radius:5px;justify-content:space-between;font-size:16px;color:#9d8371;gap:12px}
+.date-trigger.has-value{color:#48372d}.date-trigger svg{color:#b85b32;flex-shrink:0}.date-trigger:focus-visible{outline:2px solid #b85b32;outline-offset:4px}
+.dates .date-trigger{border:1px solid #d4b7a0;border-radius:10px;padding:12px;min-height:48px;font-size:15px;background:#fffcf8}
+.ui-popover-content{z-index:50;width:320px;max-width:calc(100vw - 32px);padding:18px;background:#fffcf8;color:#48372d;border:1px solid #ead9cb;border-radius:18px;box-shadow:0 18px 55px #62371924;outline:none;font-family:var(--font-google-sans),Arial,sans-serif}
+.calendar-heading{font-size:14px;font-weight:600;margin:0 0 14px}.calendar-hint{margin:14px 0 0;padding-top:12px;border-top:1px solid #f0dfd2;font-size:12px;color:#857164}
+.ui-calendar{--rdp-accent-color:#b85b32;--rdp-accent-background-color:#fff0e3;--rdp-day-height:38px;--rdp-day-width:38px;--rdp-day_button-height:36px;--rdp-day_button-width:36px;--rdp-selected-border:0;--rdp-day_button-border-radius:10px;--rdp-today-color:#a64d27;--rdp-disabled-opacity:.3;margin:0;font-size:14px}
+.ui-calendar .rdp-months{max-width:100%;position:relative}.ui-calendar .rdp-month{width:100%}.ui-calendar .rdp-month_grid{width:100%;border-collapse:collapse}.ui-calendar .rdp-month_caption{height:42px;font-size:15px;font-weight:600}.ui-calendar .rdp-caption_label{text-transform:capitalize}
+.ui-calendar .rdp-nav{display:flex;position:absolute;inset:0 0 auto auto;gap:6px;padding:0;background:transparent;width:auto;flex-direction:row;height:38px;align-items:center}
+.ui-calendar .rdp-button_previous,.ui-calendar .rdp-button_next{width:30px;height:30px;border:1px solid #ead9cb;border-radius:8px;background:#fff9f3}.ui-calendar .rdp-chevron{fill:#b85b32;width:18px;height:18px}
+.ui-calendar .rdp-weekday{font-size:12px;font-weight:500;color:#857164;padding:10px 0}.ui-calendar .rdp-day_button{font-size:14px;margin:auto;font-family:inherit}.ui-calendar .rdp-day_button:hover{background:#fae4d2}.ui-calendar .rdp-selected .rdp-day_button{background:#b85b32;color:#fff;font-weight:600}.ui-calendar .rdp-today:not(.rdp-selected) .rdp-day_button{background:#fff0e3;color:#a64d27;font-weight:700}.ui-calendar .rdp-disabled .rdp-day_button{cursor:not-allowed}.ui-calendar .rdp-outside:not(.rdp-selected){color:#aa9686}
+@media(max-width:1150px){.search>.date-field{padding:0 16px;border:0}.search>.date-field:nth-child(odd){padding-left:0}}
+@media(max-width:800px){:root{--page-gutter:24px}}
+@media(max-width:680px){:root{--page-gutter:20px}.search>.date-field{padding:0}.date-trigger{font-size:15px}.date-label{font-size:10px;letter-spacing:1px}.dates .date-trigger{font-size:14px;padding:10px}.ui-popover-content{padding:16px}.search{margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.ui-button{transition:none}}

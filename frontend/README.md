@@ -23,4 +23,6 @@ Có thể chạy các lệnh pnpm từ thư mục gốc repo hoặc frontend.
 
 Development và production chạy tại http://localhost:3456.
 
-Giao diện tông cam nhẹ, Google Sans local (giấy phép OFL kèm theo), Lenis cuộn mượt và tôn trọng prefers-reduced-motion. Ô ngày hiển thị dd/mm/yyyy, mở lịch gốc thiết bị; ngày trả phòng tối thiểu là ngày sau nhận phòng.
+Giao diện tông cam nhẹ, Google Sans local (giấy phép OFL kèm theo), Lenis cuộn mượt và tôn trọng prefers-reduced-motion. Ô ngày hiển thị dd/mm/yyyy, mở Calendar trong Popover theo cấu trúc shadcn (Radix + React Day Picker), tùy chỉnh CSS tông cam và locale tiếng Việt; ngày trả phòng tối thiểu là ngày sau nhận phòng.
+
+Container nội dung và header tối đa 1440px, căn giữa và có khoảng đệm mobile; banner full width. UI primitives nằm trong `src/components/ui/`.

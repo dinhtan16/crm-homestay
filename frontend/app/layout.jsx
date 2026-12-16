@@ -1,5 +1,6 @@
-import '../src/style.css';
 import 'lenis/dist/lenis.css';
+import 'react-day-picker/style.css';
+import '../src/style.css';
 import localFont from 'next/font/local';
 
 const googleSans = localFont({ src: '../src/fonts/GoogleSansVariable.ttf', variable: '--font-google-sans', display: 'swap', weight: '100 900' });
