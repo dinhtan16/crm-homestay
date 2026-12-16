@@ -2,7 +2,7 @@
 import { useState, useEffect, useTransition } from "react";
 import Link from "./components/NavigationProgress";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, ArrowRight, LoaderCircle } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Sun, LoaderCircle } from "lucide-react";
 import StayStory from "./components/StayStory";
 import {
   Carousel,
@@ -139,7 +139,9 @@ export default function Homestay() {
             Câu chuyện của MyStay <ArrowRight size={18} />
           </Link>
         </Button>
-        <div className="tiny-flower">✳</div>
+        <div className="tiny-flower">
+          <Sun aria-hidden="true" size={38} strokeWidth={1.5} />
+        </div>
       </section>
       <section className="stays" id="stays">
         <div className="section-top">

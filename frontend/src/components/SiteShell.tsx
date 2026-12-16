@@ -4,7 +4,19 @@ import Link from "./NavigationProgress";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { Glass } from "glisse";
-import { ArrowUpRight, Heart, Menu, X, ArrowUp } from "lucide-react";
+import {
+  ArrowUpRight,
+  Heart,
+  Menu,
+  Sun,
+  House,
+  BedDouble,
+  BookOpen,
+  Newspaper,
+  ChevronRight,
+  MapPin,
+  ArrowUp,
+} from "lucide-react";
 import {
   Dialog,
   DialogTrigger,
@@ -23,6 +35,18 @@ export function useFavorites() {
   return value;
 }
 export default function SiteShell({ children }: React.PropsWithChildren) {
+  const [desktop, setDesktop] = useState(false);
+  const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    const mobile = matchMedia("(max-width: 800px)");
+    const sync = () => {
+      setDesktop(!mobile.matches);
+      if (!mobile.matches) setMenu(false);
+    };
+    sync();
+    mobile.addEventListener("change", sync);
+    return () => mobile.removeEventListener("change", sync);
+  }, []);
   const [flatGlass, setFlatGlass] = useState(false);
   useEffect(() => {
     const preference = matchMedia(
@@ -36,6 +60,7 @@ export default function SiteShell({ children }: React.PropsWithChildren) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
+    if (!desktop) return;
     const header = headerRef.current!;
     const surfaces =
       "main img, main video, .hero, .about-hero, .card-photo, .site-footer, .footer-invitation";
@@ -114,8 +139,7 @@ export default function SiteShell({ children }: React.PropsWithChildren) {
       observer?.disconnect();
       window.removeEventListener("resize", schedule);
     };
-  }, [pathname]);
-  const [menu, setMenu] = useState(false);
+  }, [pathname, desktop]);
   const [saved, setSaved] = useState<number[]>([]);
   const lenis = useRef<Lenis | null>(null);
   useEffect(() => {
@@ -173,22 +197,28 @@ export default function SiteShell({ children }: React.PropsWithChildren) {
     setMenu(false);
   }, [pathname]);
   const links = [
-    ["/phong", "Chọn phòng"],
-    ["/gioi-thieu", "Về MyStay"],
-    ["/tin-tuc", "Góc MyStay"],
-  ];
+    ["/phong", "Chọn phòng", BedDouble],
+    ["/gioi-thieu", "Về MyStay", BookOpen],
+    ["/tin-tuc", "Góc MyStay", Newspaper],
+  ] as const;
+  const mobileLinks = [["/", "Trang chủ", House], ...links] as const;
+  const HeaderSurface = desktop ? Glass : "div";
   return (
     <FavoritesContext.Provider value={{ saved, toggle }}>
       <a href="#main-content" className="skip-link">
         Đến nội dung chính
       </a>
       <header ref={headerRef} className="site-header" data-tone="primary">
-        <Glass
-          className="header-glass"
-          variant="clear"
-          interactive={false}
-          data-theme="light"
-          data-glisse-refraction={flatGlass ? "off" : "on"}
+        <HeaderSurface
+          className={desktop ? "header-glass" : "header-plain"}
+          {...(desktop
+            ? {
+                variant: "clear" as const,
+                interactive: false,
+                "data-theme": "light",
+                "data-glisse-refraction": flatGlass ? "off" : "on",
+              }
+            : {})}
         >
           <Link href="/" className="logo" aria-label="MyStay — Trang chủ">
             MyStay<span>®</span>
@@ -227,44 +257,63 @@ export default function SiteShell({ children }: React.PropsWithChildren) {
                 className="mobile-menu"
                 aria-label="Mở menu"
               >
-                <Menu />
+                <Menu size={21} />
               </Button>
             </DialogTrigger>
             <DialogContent className="mobile-menu-sheet">
-              <DialogTitle>MyStay Homestay</DialogTitle>
-              <DialogDescription>Chơn Thành, Bình Phước</DialogDescription>
+              <DialogTitle>
+                MyStay<sup>®</sup>
+              </DialogTitle>
+              <DialogDescription>
+                <MapPin size={15} /> Chơn Thành, Bình Phước
+              </DialogDescription>
               <nav aria-label="Điều hướng mobile">
-                {links.map(([href, label], i) => (
+                {mobileLinks.map(([href, label, Icon]) => (
                   <Link
                     key={href}
                     href={href}
                     aria-current={
-                      pathname.startsWith(href) ? "page" : undefined
+                      (
+                        href === "/"
+                          ? pathname === "/"
+                          : pathname.startsWith(href)
+                      )
+                        ? "page"
+                        : undefined
                     }
                     onClick={() => setMenu(false)}
                   >
-                    <span>0{i + 1}</span>
+                    <Icon size={21} strokeWidth={1.75} />
                     {label}
-                    <ArrowUpRight size={22} />
+                    <ChevronRight size={17} />
                   </Link>
                 ))}
               </nav>
-              <div className="mobile-menu-note">
-                <span>LESS RUSH. MORE US.</span>
-                <p>
-                  Ở đâu cũng được,
-                  <br />
-                  miễn là thấy mình nhẹ hơn.
-                </p>
-              </div>
+              <Link
+                className="menu-saved"
+                href="/phong?yeu-thich=1"
+                onClick={() => setMenu(false)}
+              >
+                <Heart size={20} />
+                Phòng đã lưu <span>{saved.length}</span>
+              </Link>
+              <div className="menu-art" aria-hidden="true" />
+              <Link
+                className="menu-contact"
+                href="/gioi-thieu#lien-he"
+                onClick={() => setMenu(false)}
+              >
+                Liên hệ MyStay <ArrowUpRight size={18} />
+              </Link>
             </DialogContent>
           </Dialog>
-        </Glass>
+        </HeaderSurface>
       </header>
       {children}
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-invitation">
+            <Sun className="footer-sun" aria-hidden="true" strokeWidth={1.25} />
             <div>
               <span className="eyebrow">MỘT NGÀY KHÁC ĐANG CHỜ</span>
               <h2>
