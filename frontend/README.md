@@ -47,6 +47,6 @@ Chưa có database, CMS, đăng nhập, API tồn phòng, gửi yêu cầu đế
 - Carousel custom theo cấu trúc shadcn, dùng Embla: vuốt tay, bàn phím, nút trước/sau, chỉ báo vị trí. Có ở phòng nổi bật, tin tức trang chủ và gallery phòng; không tự chạy.
 - Accordion animate chiều cao Radix; popover, select, dialog và panel mobile có motion mở/đóng ngắn. Kết quả lọc/phân trang thay đổi chiều cao qua ResizeObserver để dịch chuyển mềm hơn.
 - Khung ảnh, nút lưu, bộ đếm và bảng tính giá giữ kích thước. Popup khóa cuộn dùng scrollbar ổn định. Mobile dùng font input 16px để tránh trình duyệt tự zoom.
-- `loading.jsx` riêng cho trang chủ, giới thiệu, danh sách/chi tiết phòng, danh sách/chi tiết tin tức; skeleton và chỉ báo pending theo trạng thái Next.js thật. Trang đã prefetch có thể mở ngay, không tạo thời gian chờ giả.
+- `loading.tsx` riêng cho trang chủ, giới thiệu, danh sách/chi tiết phòng, danh sách/chi tiết tin tức; skeleton và chỉ báo pending theo trạng thái Next.js thật. Trang đã prefetch có thể mở ngay, không tạo thời gian chờ giả.
 - Phần “Ít lịch trình. Nhiều khoảnh khắc.” dùng ảnh vòm, bưu thiếp chồng lớp và palette sage/sky/vàng nhạt. Footer xanh rừng đậm với lời mời màu cam đào.
 - CSS và carousel tôn trọng `prefers-reduced-motion`.

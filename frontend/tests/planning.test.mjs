@@ -1,17 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rooms } from "../src/data/content.js";
+import { rooms } from "../src/data/content.ts";
 import {
   countNights,
   isDate,
   nextDay,
   validatePlan,
-} from "../src/lib/booking.js";
+} from "../src/lib/booking.ts";
 import {
   parseRoomSearch,
   roomSearchParams,
   filterRooms,
-} from "../src/lib/room-search.js";
+} from "../src/lib/room-search.ts";
 
 test("calendar rejects nonexistent dates and supports leap/year boundaries", () => {
   assert.equal(isDate("2026-02-30"), false);
