@@ -3,18 +3,19 @@ import Link from "./NavigationProgress";
 import { ArrowUpRight, Heart, MapPin, BedDouble, Users } from "lucide-react";
 import { useFavorites } from "./SiteShell";
 import { Button } from "./ui/button";
-import { Badge } from "./ui/card";
+
 import { money } from "../data/content";
 export default function RoomCard({ room, trip = "" }) {
   const { saved, toggle } = useFavorites();
+  const liked = saved.includes(room.id);
   return (
     <article className="room-card">
-      <div className="card-photo">
-        <Link
-          href={`/phong/${room.slug}${trip ? `?${trip}` : ""}`}
-          className="photo-button"
-          aria-label={`Xem ${room.name}`}
-        >
+      <Link
+        className="room-preview"
+        href={`/phong/${room.slug}${trip ? `?${trip}` : ""}`}
+        aria-label={`Xem ${room.name}`}
+      >
+        <div className="card-photo">
           <img
             src={room.image}
             alt={`${room.name} tại ${room.area}`}
@@ -22,48 +23,47 @@ export default function RoomCard({ room, trip = "" }) {
             height="520"
             loading="lazy"
           />
-        </Link>
-        <Badge className="tag">{room.type}</Badge>
-        <Button
-          variant="outline"
-          size="icon"
-          className="heart"
-          aria-label={`${saved.includes(room.id) ? "Bỏ lưu" : "Lưu"} ${room.name}`}
-          aria-pressed={saved.includes(room.id)}
-          onClick={() => toggle(room.id)}
-        >
-          <Heart
-            size={18}
-            fill={saved.includes(room.id) ? "currentColor" : "none"}
-          />
-        </Button>
-      </div>
-      <div className="card-meta">
-        <span>
-          <MapPin size={14} />
-          {room.area}
-        </span>
-        <span>
-          <Users size={14} /> {room.guests} khách · <BedDouble size={14} />{" "}
-          {room.bedrooms} PN
-        </span>
-      </div>
-      <Link
-        href={`/phong/${room.slug}${trip ? `?${trip}` : ""}`}
-        className="card-title"
-      >
-        {room.name}
-        <ArrowUpRight size={22} />
+          <span className="room-locality">
+            <MapPin size={14} />
+            Chơn Thành
+          </span>
+        </div>
+        <div className="room-preview-body">
+          <h3>{room.name}</h3>
+          <div className="room-capacity">
+            <span>
+              <Users size={16} />
+              {room.guests} khách
+            </span>
+            <span>
+              <BedDouble size={17} />
+              {room.bedrooms} phòng ngủ
+            </span>
+          </div>
+          <div className="room-perks">
+            {room.amenities.slice(0, 3).map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+          <div className="room-rate">
+            <div>
+              <small>Giá mẫu từ</small>
+              <strong>{money(room.price)}</strong> / đêm
+            </div>
+            <ArrowUpRight size={19} aria-hidden="true" />
+          </div>
+        </div>
       </Link>
-      <div className="room-amenities">
-        {room.amenities.slice(0, 3).map((x) => (
-          <span key={x}>{x}</span>
-        ))}
-      </div>
-      <p className="price">
-        Từ <strong>{money(room.price)}</strong> / đêm{" "}
-        <span className="sample-price">· Giá mẫu</span>
-      </p>
+      <Button
+        variant="outline"
+        size="icon"
+        className="heart"
+        aria-label={`${liked ? "Bỏ lưu" : "Lưu"} ${room.name}`}
+        aria-pressed={liked}
+        onClick={() => toggle(room.id)}
+      >
+        <Heart size={18} fill={liked ? "currentColor" : "none"} />
+      </Button>
     </article>
   );
 }

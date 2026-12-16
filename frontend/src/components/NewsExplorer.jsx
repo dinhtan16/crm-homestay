@@ -52,7 +52,7 @@ export default function NewsExplorer() {
       <p className="muted" aria-live="polite">
         {filtered.length} bài viết · Cảm hứng và cẩm nang từ MyStay
       </p>
-      <StableRegion>
+      <StableRegion page={page}>
         {filtered.length ? (
           <>
             <div className="news-grid result-reveal">
@@ -60,7 +60,7 @@ export default function NewsExplorer() {
                 <ArticleCard key={a.slug} article={a} />
               ))}
             </div>
-            <div className="pagination">
+            <div className="pagination" aria-live="polite">
               <Button
                 variant="outline"
                 disabled={page <= 1}

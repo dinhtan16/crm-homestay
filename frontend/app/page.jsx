@@ -9,7 +9,7 @@ export default function HomePage() {
     url: siteUrl,
     inLanguage: "vi-VN",
     description:
-      "Khám phá homestay và cabin giữa thiên nhiên tại Đà Lạt và Bảo Lộc.",
+      "MyStay Homestay tại Chơn Thành, Bình Phước. Xem phòng, tiện nghi và giá lưu trú tham khảo.",
   };
   return (
     <>

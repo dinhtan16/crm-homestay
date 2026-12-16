@@ -29,6 +29,86 @@ export default function SiteShell({ children }) {
     return () => preference.removeEventListener("change", sync);
   }, []);
   const pathname = usePathname();
+  const headerRef = useRef(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    const surfaces =
+      "main img, main video, .hero, .about-hero, .card-photo, .site-footer, .footer-invitation";
+    let observer;
+    let frame;
+    function watchHeader() {
+      observer?.disconnect();
+      const bounds = header.getBoundingClientRect();
+      const middle = Math.round(bounds.top + bounds.height / 2);
+      const visible = new Map();
+      // Only react when a surface crosses the narrow strip behind the text.
+      observer = new IntersectionObserver(
+        (entries, source) => {
+          if (source !== observer) return;
+          for (const entry of entries) {
+            if (entry.isIntersecting)
+              visible.set(entry.target, entry.intersectionRect);
+            else visible.delete(entry.target);
+          }
+          // Count overlapping images and their wrappers only once.
+          let covered = 0;
+          for (let i = 0; i < 9; i++) {
+            const x = bounds.left + (bounds.width * (i + 0.5)) / 9;
+            let dark = false;
+            for (const [element, rect] of visible) {
+              if (x < rect.left || x > rect.right) continue;
+              if (element.classList.contains("footer-invitation")) {
+                dark = false;
+                break;
+              }
+              dark = true;
+            }
+            if (dark) covered++;
+          }
+          const tone =
+            covered >= (header.dataset.tone === "light" ? 4 : 5)
+              ? "light"
+              : "primary";
+          if (header.dataset.tone !== tone) header.dataset.tone = tone;
+        },
+        {
+          rootMargin: `-${middle}px 0px ${middle + 1 - document.documentElement.clientHeight}px 0px`,
+        },
+      );
+      document
+        .querySelectorAll(surfaces)
+        .forEach((element) => observer.observe(element));
+    }
+    function schedule() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(watchHeader);
+    }
+    // Pagination and filters replace images without changing the pathname.
+    const changes = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of [...record.addedNodes, ...record.removedNodes]) {
+          if (
+            node.nodeType === 1 &&
+            (node.matches("img,video") || node.querySelector("img,video"))
+          ) {
+            schedule();
+            return;
+          }
+        }
+      }
+    });
+    changes.observe(header.parentElement, { childList: true, subtree: true });
+    const resize = new ResizeObserver(schedule);
+    resize.observe(header);
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      changes.disconnect();
+      observer?.disconnect();
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
   const [menu, setMenu] = useState(false);
   const [saved, setSaved] = useState([]);
   const lenis = useRef(null);
@@ -89,14 +169,14 @@ export default function SiteShell({ children }) {
   const links = [
     ["/phong", "Chọn phòng"],
     ["/gioi-thieu", "Về MyStay"],
-    ["/tin-tuc", "Tin tức & cảm hứng"],
+    ["/tin-tuc", "Góc MyStay"],
   ];
   return (
     <FavoritesContext.Provider value={{ saved, toggle }}>
       <a href="#main-content" className="skip-link">
         Đến nội dung chính
       </a>
-      <header className="site-header">
+      <header ref={headerRef} className="site-header" data-tone="primary">
         <Glass
           className="header-glass"
           variant="clear"
@@ -125,7 +205,7 @@ export default function SiteShell({ children }) {
           <Button asChild variant="ghost" className="saved">
             <Link
               href="/phong?yeu-thich=1"
-              aria-label={`Đã lưu ${saved.length} căn nhà`}
+              aria-label={`Đã lưu ${saved.length} phòng`}
             >
               <Heart size={18} />
               <span>
@@ -145,10 +225,8 @@ export default function SiteShell({ children }) {
               </Button>
             </DialogTrigger>
             <DialogContent className="mobile-menu-sheet">
-              <DialogTitle>Đi một chút cùng MyStay.</DialogTitle>
-              <DialogDescription>
-                Chọn một chốn nghỉ, tìm một câu chuyện mới.
-              </DialogDescription>
+              <DialogTitle>MyStay Homestay</DialogTitle>
+              <DialogDescription>Chơn Thành, Bình Phước</DialogDescription>
               <nav aria-label="Điều hướng mobile">
                 {links.map(([href, label], i) => (
                   <Link
@@ -191,7 +269,7 @@ export default function SiteShell({ children }) {
             </div>
             <Button asChild>
               <Link href="/phong">
-                Tìm chốn của bạn <ArrowUpRight size={21} />
+                Xem phòng <ArrowUpRight size={21} />
               </Link>
             </Button>
           </div>
@@ -201,9 +279,7 @@ export default function SiteShell({ children }) {
                 MyStay<span>®</span>
               </Link>
               <p>Ở chậm lại. Gần nhau hơn.</p>
-              <p className="muted">
-                Những chốn nghỉ nhỏ, cho những ngày thật rộng.
-              </p>
+              <p className="muted">Homestay tại Chơn Thành, Bình Phước.</p>
               <div className="footer-color-notes" aria-hidden="true">
                 <span>go slow</span>
                 <span>stay curious</span>
@@ -213,8 +289,8 @@ export default function SiteShell({ children }) {
             <div>
               <strong>Khám phá</strong>
               <Link href="/phong">Tất cả phòng</Link>
-              <Link href="/phong?yeu-thich=1">Nhà đã lưu</Link>
-              <Link href="/tin-tuc">Tin tức & cảm hứng</Link>
+              <Link href="/phong?yeu-thich=1">Phòng đã lưu</Link>
+              <Link href="/tin-tuc">Góc MyStay</Link>
             </div>
             <div>
               <strong>MyStay</strong>
@@ -223,15 +299,10 @@ export default function SiteShell({ children }) {
               <Link href="/gioi-thieu#lien-he">Kết nối với MyStay</Link>
             </div>
             <div>
-              <strong>Điểm đến</strong>
-              {["Đà Lạt", "Bảo Lộc", "Măng Đen"].map((area) => (
-                <Link
-                  key={area}
-                  href={`/phong?diem-den=${encodeURIComponent(area)}`}
-                >
-                  {area} <ArrowUpRight size={13} />
-                </Link>
-              ))}
+              <strong>Địa điểm</strong>
+              <Link href="/phong?xem=map">
+                Chơn Thành, Bình Phước <ArrowUpRight size={13} />
+              </Link>
             </div>
           </div>
           <div className="footer-bottom">

@@ -89,22 +89,13 @@ export default async function ArticlePage({ params }) {
               <p>{body}</p>
             </section>
           ))}
-          <blockquote>
-            Đi chậm một chút, để có thời gian nhận ra mình đang ở đâu.
-          </blockquote>
-          <p className="muted">
-            Bài viết mang tính gợi ý chung. Thời tiết, quy định và điều kiện tại
-            điểm đến có thể thay đổi; kiểm tra thông tin trước khi khởi hành.
-            Ảnh minh họa từ Unsplash.
-          </p>
+          <p className="muted">Ảnh minh họa từ Unsplash.</p>
           <div className="article-cta">
-            <h3>Mang cảm hứng thành một chuyến đi?</h3>
-            <p>
-              Tìm căn nhà vừa với số người, ngân sách và cách bạn muốn nghỉ.
-            </p>
+            <h3>Bạn cần phòng tại Chơn Thành?</h3>
+            <p>Tìm phòng vừa với số người, ngân sách và cách bạn muốn nghỉ.</p>
             <Button asChild>
               <Link href="/phong">
-                Khám phá căn nhà <ArrowUpRight size={18} />
+                Khám phá phòng <ArrowUpRight size={18} />
               </Link>
             </Button>
           </div>

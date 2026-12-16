@@ -14,9 +14,9 @@ const googleSans = localFont({
 });
 import { siteUrl, isPublicSite } from "../src/site";
 
-const title = "MyStay — Homestay & cabin giữa thiên nhiên";
+const title = "MyStay — Homestay tại Chơn Thành, Bình Phước";
 const description =
-  "Khám phá homestay và cabin tại Đà Lạt, Bảo Lộc cùng MyStay. Tìm chốn nghỉ riêng tư giữa thiên nhiên, xem giá tham khảo và lên kế hoạch cho những ngày bình yên.";
+  "MyStay Homestay tại Chơn Thành, Bình Phước. Xem phòng, tiện nghi và giá lưu trú tham khảo.";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: "%s | MyStay" },
@@ -35,7 +35,7 @@ export const metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "MyStay — Những căn nhà nhỏ. Những ngày thật rộng.",
+        alt: "MyStay — Homestay tại Chơn Thành, Bình Phước",
       },
     ],
   },

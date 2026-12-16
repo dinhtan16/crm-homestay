@@ -34,7 +34,7 @@ export default async function RoomPage({ params }) {
   return (
     <main id="main-content" className="inner-page page-container room-detail">
       <Link href="/phong" className="text-link">
-        <ArrowLeft size={16} /> Tất cả căn nhà
+        <ArrowLeft size={16} /> Tất cả phòng
       </Link>
       <div className="detail-heading">
         <div>
@@ -42,7 +42,7 @@ export default async function RoomPage({ params }) {
           <h1>{room.name}</h1>
           <p>
             <MapPin size={17} />
-            {room.area} · Một chốn nghỉ giữa thiên nhiên
+            {room.area} · MyStay Homestay
           </p>
         </div>
       </div>
@@ -50,8 +50,8 @@ export default async function RoomPage({ params }) {
       <div className="detail-layout">
         <div className="detail-main">
           <section className="detail-section">
-            <span className="eyebrow">ĐẶT NHỊP SỐNG CHẬM LẠI</span>
-            <h2>Một căn nhà, đủ những điều bạn cần.</h2>
+            <span className="eyebrow">THÔNG TIN PHÒNG</span>
+            <h2>Không gian và tiện nghi</h2>
             <p>{room.description}</p>
             <RoomAmenities room={room} />
           </section>
@@ -66,7 +66,7 @@ export default async function RoomPage({ params }) {
                 </p>
               </div>
               <div>
-                <h3>Sống cùng thiên nhiên</h3>
+                <h3>Nội quy lưu trú</h3>
                 <p>
                   Không hút thuốc trong nhà, giữ yên tĩnh buổi tối và gom rác
                   đúng nơi. Yêu cầu thú cưng cần xác nhận riêng.
@@ -80,7 +80,7 @@ export default async function RoomPage({ params }) {
                 </p>
               </div>
               <div>
-                <h3>Trước khi lên đường</h3>
+                <h3>Trước khi nhận phòng</h3>
                 <p>
                   Kiểm tra thời tiết, phương tiện và xác nhận đường vào. Địa chỉ
                   chính xác sẽ cần đơn vị vận hành cung cấp.
@@ -93,20 +93,23 @@ export default async function RoomPage({ params }) {
             </p>
           </section>
           <LocationMap area={room.area} />
-          <section className="detail-section">
-            <h2>Bạn có thể đang thắc mắc</h2>
-            <Faq />
-          </section>
         </div>
         <aside>
           <BookingPlanner room={room} />
         </aside>
       </div>
+      <section className="detail-faq">
+        <div>
+          <span className="eyebrow">GIẢI ĐÁP</span>
+          <h2>Câu hỏi thường gặp</h2>
+        </div>
+        <Faq />
+      </section>
       <section className="section-space">
         <div className="section-top">
           <div>
             <span className="eyebrow">THÊM MỘT VÀI LỰA CHỌN</span>
-            <h2>Những chốn bạn có thể thích.</h2>
+            <h2>Các phòng khác tại MyStay</h2>
           </div>
           <Link href="/phong">Xem tất cả ↗</Link>
         </div>

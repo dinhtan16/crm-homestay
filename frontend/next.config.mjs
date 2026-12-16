@@ -1,3 +1,3 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = { devIndicators: { position: "top-left" } };
 export default nextConfig;

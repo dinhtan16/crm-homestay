@@ -58,39 +58,37 @@ export default function Homestay() {
         <img
           data-glisse-backdrop
           crossOrigin="anonymous"
-          src={photo("photo-1449158743715-0a90ebb6d2d8", 2200)}
+          src={photo("photo-1618773928121-c32242e63f39", 2200)}
           width="2200"
           height="1467"
           fetchPriority="high"
-          alt="Căn nhà nhỏ giữa thiên nhiên xanh mát"
+          alt="Ảnh minh họa phòng nghỉ tại MyStay"
         />
         <div className="shade" />
         <div className="hero-copy">
-          <span className="eyebrow">ĐI XA MỘT CHÚT. GẦN MÌNH HƠN.</span>
+          <span className="eyebrow">CHƠN THÀNH · BÌNH PHƯỚC</span>
           <h1>
-            Ngoài kia có một
+            MyStay
             <br />
-            chốn dành cho bạn.
+            Homestay
           </h1>
           <p>
-            Rời nhịp phố quen. Về một căn nhà nhỏ.
+            Một nơi ở thoải mái tại Chơn Thành,
             <br />
-            Và để thiên nhiên làm phần còn lại.
+            dù bạn đến công tác hay về thăm nhà.
           </p>
           <Button asChild variant="ghost" className="light-link">
             <Link href="/phong">
-              Tìm chốn bình yên của bạn <ArrowUpRight size={20} />
+              Xem các phòng <ArrowUpRight size={20} />
             </Link>
           </Button>
         </div>
         <div className="hero-note">
-          Những căn nhà nhỏ.
+          Chơn Thành
           <br />
-          Những ngày thật rộng.
+          Bình Phước
         </div>
-        <span className="vertical-note">
-          A LITTLE CLOSER TO NATURE — MYSTAY, VIETNAM
-        </span>
+        <span className="vertical-note">MYSTAY HOMESTAY · CHƠN THÀNH</span>
       </section>
       <form className="search home-search" onSubmit={search}>
         <DateField
@@ -112,7 +110,7 @@ export default function Homestay() {
           disabled={pending}
           aria-busy={pending}
         >
-          <span>{pending ? "Đang tìm…" : "Tìm nhà"}</span>
+          <span>{pending ? "Đang tìm…" : "Tìm phòng"}</span>
           {pending ? (
             <LoaderCircle size={20} className="spin" />
           ) : (
@@ -133,9 +131,8 @@ export default function Homestay() {
         <p>
           Một tách cà phê chậm. Tiếng lá ngoài hiên. Một buổi sáng không báo
           thức.
-          <br />
-          MyStay tìm những căn nhà giữa thiên nhiên, để bạn tìm lại nhịp của
-          mình.
+          <br />Ở MyStay, bạn có thể nghỉ ngơi theo nhịp riêng sau một ngày làm
+          việc.
         </p>
         <Button asChild variant="ghost">
           <Link href="/gioi-thieu">
@@ -147,16 +144,16 @@ export default function Homestay() {
       <section className="stays" id="stays">
         <div className="section-top">
           <div>
-            <span className="eyebrow">NHỮNG NƠI CHÚNG MÌNH YÊU</span>
+            <span className="eyebrow">PHÒNG TẠI MYSTAY</span>
             <h2>
-              Chọn một chốn dừng chân<span className="dot">.</span>
+              Chọn phòng phù hợp<span className="dot">.</span>
             </h2>
           </div>
           <Link href="/phong">
             Xem tất cả phòng <ArrowUpRight size={18} />
           </Link>
         </div>
-        <Carousel label="Những căn nhà dành cho bạn" className="rooms-carousel">
+        <Carousel label="Những phòng dành cho bạn" className="rooms-carousel">
           <CarouselContent>
             {rooms.map((room) => (
               <RoomCard key={room.id} room={room} />
@@ -169,14 +166,14 @@ export default function Homestay() {
       <section className="page-container section-space">
         <div className="section-top">
           <div>
-            <span className="eyebrow">MANG MỘT CHÚT CẢM HỨNG LÊN ĐƯỜNG</span>
-            <h2>Nhật ký ngoài kia.</h2>
+            <span className="eyebrow">THÔNG TIN LƯU TRÚ</span>
+            <h2>Góc MyStay.</h2>
           </div>
           <Link href="/tin-tuc">
             Đọc thêm <ArrowUpRight size={18} />
           </Link>
         </div>
-        <Carousel label="Nhật ký và cảm hứng du lịch" className="news-carousel">
+        <Carousel label="Hướng dẫn lưu trú" className="news-carousel">
           <CarouselContent>
             {articles.map((article) => (
               <ArticleCard key={article.slug} article={article} />
@@ -186,7 +183,7 @@ export default function Homestay() {
         </Carousel>
       </section>
       <section className="closing">
-        <span className="eyebrow">HẸN BẠN Ở NGOÀI KIA</span>
+        <span className="eyebrow">HẸN BẠN Ở CHƠN THÀNH</span>
         <h2>
           Tắt thông báo.
           <br />
@@ -194,7 +191,7 @@ export default function Homestay() {
         </h2>
         <Button asChild className="primary">
           <Link href="/phong">
-            Tìm căn nhà của bạn <ArrowUpRight size={18} />
+            Tìm phòng của bạn <ArrowUpRight size={18} />
           </Link>
         </Button>
       </section>

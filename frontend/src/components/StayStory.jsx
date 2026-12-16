@@ -13,21 +13,21 @@ export default function StayStory() {
         <div className="story-orbit" aria-hidden="true" />
         <figure className="story-forest">
           <img
-            src={photo("photo-1441974231531-c6227db76b6e", 1000)}
+            src={photo("photo-1616486338812-3dadae4b4ace", 1000)}
             width="1000"
             height="1300"
             loading="lazy"
-            alt="Ánh nắng xuyên qua những thân cây trong rừng"
+            alt="Phòng sinh hoạt minh họa"
           />
           <figcaption>LESS SCREEN. MORE GREEN.</figcaption>
         </figure>
         <figure className="story-postcard">
           <img
-            src={photo("photo-1510798831971-661eb04b3739", 500)}
+            src={photo("photo-1611892440504-42a792e24d32", 500)}
             width="500"
             height="420"
             loading="lazy"
-            alt="Một căn nhà nhỏ ngập trong ánh sáng"
+            alt="Một phòng nhỏ ngập trong ánh sáng"
           />
           <figcaption>
             Wish you were here. <HeartMark />
@@ -42,7 +42,7 @@ export default function StayStory() {
           </span>
         </div>
         <span className="story-coordinate">
-          11°56′ N · 108°27′ E / CẢM HỨNG CAO NGUYÊN
+          MYSTAY · CHƠN THÀNH, BÌNH PHƯỚC
         </span>
       </div>
       <div className="story-editorial">
@@ -50,16 +50,15 @@ export default function StayStory() {
           <Sparkles size={15} /> MỘT CHÚT NGOÀI KỊCH BẢN
         </span>
         <h2 id="stay-story-title">
-          Ít lịch trình.
+          Sau giờ làm,
           <br />
           <span>
-            Nhiều <em>khoảnh khắc.</em>
+            mình <em>nghỉ thôi.</em>
           </span>
         </h2>
         <p>
-          Đổi tiếng thông báo lấy tiếng lá. Đổi một ngày kín lịch lấy buổi chiều
-          chẳng cần làm gì. Có những chuyến đi đẹp hơn khi bạn để trống một
-          chút.
+          Có hôm chỉ cần một bữa cơm đơn giản, một góc ngồi yên và một giấc ngủ
+          ngon để sáng mai lại sẵn sàng.
         </p>
         <div className="story-chips">
           <span>
@@ -79,7 +78,7 @@ export default function StayStory() {
             </Link>
           </Button>
           <span>
-            Một căn nhà nhỏ.
+            Một căn phòng nhỏ.
             <br />
             Một phiên bản nhẹ hơn của bạn.
           </span>

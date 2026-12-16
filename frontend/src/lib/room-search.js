@@ -1,4 +1,4 @@
-import { destinations } from "../data/content.js";
+import { locationName, roomTypes } from "../data/content.js";
 import { isDate, countNights, normalize } from "./booking.js";
 const one = (value) => (Array.isArray(value) ? value[0] : value);
 export function parseRoomSearch(params = {}) {
@@ -14,8 +14,8 @@ export function parseRoomSearch(params = {}) {
   const departure = isDate(get("tra")) ? get("tra") : "";
   return {
     q: get("q").slice(0, 100),
-    area: destinations[area] ? area : "all",
-    type: ["Cabin", "Nhà gỗ", "Studio", "Villa"].includes(type) ? type : "all",
+    area: area === locationName ? area : "all",
+    type: roomTypes.includes(type) ? type : "all",
     guests: integer("khach", 1, 20, 1),
     budget: integer("gia", 0, 10000000, 0),
     amenities: get("tien-nghi")

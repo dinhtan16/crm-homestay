@@ -10,7 +10,7 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import NextLink, { useLinkStatus } from "next/link";
-import { LoaderCircle } from "lucide-react";
+import BrandLoading from "./BrandLoading";
 const NavigationContext = createContext(null);
 export function NavigationProvider({ children }) {
   const pending = useRef(new Set());
@@ -28,24 +28,11 @@ export function NavigationProvider({ children }) {
   return (
     <NavigationContext.Provider value={update}>
       {children}
-      <div
-        className={`navigation-progress ${active ? "is-pending" : ""}`}
-        aria-hidden="true"
-      >
-        <span />
-      </div>
-      <div
-        className={`navigation-status ${active ? "is-pending" : ""}`}
-        role="status"
-        aria-live="polite"
-      >
-        {active && (
-          <>
-            <LoaderCircle size={17} />
-            <span>Đang mở một chốn mới…</span>
-          </>
-        )}
-      </div>
+      {active && (
+        <div className="navigation-loading">
+          <BrandLoading />
+        </div>
+      )}
     </NavigationContext.Provider>
   );
 }

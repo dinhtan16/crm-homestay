@@ -4,6 +4,9 @@ import Link from "./NavigationProgress";
 import {
   Search,
   SlidersHorizontal,
+  Check,
+  Users,
+  BedDouble,
   LayoutGrid,
   Map,
   Heart,
@@ -11,7 +14,7 @@ import {
   ArrowLeft,
   ArrowRight,
 } from "lucide-react";
-import { rooms, destinations, money } from "../data/content";
+import { rooms, roomTypes, money } from "../data/content";
 import DateField from "../DateField";
 import { localDay, nextDay, countNights } from "../lib/booking";
 import {
@@ -34,32 +37,39 @@ import GuestPicker from "./GuestPicker";
 import StableRegion from "./StableRegion";
 import RoomCard from "./RoomCard";
 import LocationMap from "./LocationMap";
+function searchFields({ q, guests, arrival, departure }) {
+  return { q, guests, arrival, departure };
+}
 export default function RoomsExplorer({ initial }) {
   const [today, setToday] = useState("");
   useEffect(() => setToday(localDay()), []);
   const [state, setState] = useState(initial);
-  const [mapArea, setMapArea] = useState(
-    initial.area === "all" ? "Đà Lạt" : initial.area,
-  );
+
+  const [draft, setDraft] = useState(() => searchFields(initial));
+  const editSearch = (patch) => {
+    setSearchError("");
+    setDraft((current) => ({ ...current, ...patch }));
+  };
+  const [searchError, setSearchError] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const { saved } = useFavorites();
   useEffect(() => {
-    const pop = () =>
-      setState(
-        parseRoomSearch(
-          Object.fromEntries(new URLSearchParams(location.search)),
-        ),
+    const pop = () => {
+      const restored = parseRoomSearch(
+        Object.fromEntries(new URLSearchParams(location.search)),
       );
+      setState(restored);
+      setDraft(searchFields(restored));
+      setSearchError("");
+    };
     window.addEventListener("popstate", pop);
     return () => window.removeEventListener("popstate", pop);
   }, []);
   const update = (patch) => {
-    setState((old) => {
-      const next = { ...old, page: 1, ...patch };
-      const q = roomSearchParams(next).toString();
-      window.history.replaceState(null, "", q ? `/phong?${q}` : "/phong");
-      return next;
-    });
+    const next = { ...state, page: 1, ...patch };
+    const q = roomSearchParams(next).toString();
+    window.history.replaceState(null, "", q ? `/phong?${q}` : "/phong");
+    setState(next);
   };
   const filtered = filterRooms(rooms, state, saved);
   const pages = Math.max(1, Math.ceil(filtered.length / 6));
@@ -68,12 +78,16 @@ export default function RoomsExplorer({ initial }) {
   const renderFilters = (mode) => (
     <>
       <div className="filter-panel-title">
-        <h2>Lọc theo ý bạn</h2>
+        <h2>
+          <SlidersHorizontal size={17} /> Bộ lọc
+        </h2>
         <Button
           variant="ghost"
           onClick={() => {
             const reset = parseRoomSearch({});
             setState(reset);
+            setDraft(searchFields(reset));
+            setSearchError("");
             window.history.replaceState(null, "", "/phong");
           }}
         >
@@ -82,16 +96,10 @@ export default function RoomsExplorer({ initial }) {
       </div>
       <CustomSelect
         id={`room-type-${mode}`}
-        label="Kiểu không gian"
+        label="Loại phòng"
         value={state.type}
         onValueChange={(type) => update({ type })}
-        options={[
-          { value: "all", label: "Mọi kiểu nhà" },
-          "Cabin",
-          "Nhà gỗ",
-          "Studio",
-          "Villa",
-        ]}
+        options={[{ value: "all", label: "Tất cả loại phòng" }, ...roomTypes]}
       />
       <CustomSelect
         id={`room-budget-${mode}`}
@@ -107,7 +115,7 @@ export default function RoomsExplorer({ initial }) {
         ]}
       />
       <div className="filter-group">
-        <h3>Điều khiến bạn thoải mái</h3>
+        <h3>Tiện nghi</h3>
         <div className="amenity-filters">
           {[
             "Wi-Fi",
@@ -129,7 +137,7 @@ export default function RoomsExplorer({ initial }) {
                 })
               }
             >
-              {a}
+              <Check size={15} aria-hidden="true" /> {a}
             </Button>
           ))}
         </div>
@@ -139,42 +147,53 @@ export default function RoomsExplorer({ initial }) {
         onClick={() => update({ saved: !state.saved })}
         aria-pressed={state.saved}
       >
-        <Heart size={17} /> Chỉ xem nhà đã lưu
+        <Heart size={17} /> Phòng đã lưu
       </Button>
-      <p className="muted">
-        Tất cả phòng và giá là dữ liệu mẫu. Bộ lọc chưa kiểm tra phòng trống
-        theo ngày.
-      </p>
+      <p className="muted">Tình trạng phòng trống được kiểm tra khi đặt.</p>
     </>
   );
   return (
     <>
-      <Card className="explorer-search">
-        <div className="search-keyword">
-          <Search size={19} />
-          <Input
-            aria-label="Tìm phòng theo tên hoặc điểm đến"
-            placeholder="Tìm tên căn nhà, điểm đến…"
-            value={state.q}
-            onChange={(e) => update({ q: e.target.value })}
-          />
-        </div>
-        <CustomSelect
-          id="room-destination"
-          label="Điểm đến"
-          value={state.area}
-          onValueChange={(area) => {
-            update({ area });
-            if (area !== "all") setMapArea(area);
-          }}
-          options={[
-            { value: "all", label: "Tất cả điểm đến" },
-            ...Object.keys(destinations),
-          ]}
-        />
+      <form
+        className="ui-card explorer-search"
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const nights = countNights(draft.arrival, draft.departure);
+          if (
+            (draft.arrival || draft.departure) &&
+            (!draft.arrival ||
+              !draft.departure ||
+              draft.arrival < today ||
+              nights < 1 ||
+              nights > 30)
+          ) {
+            setSearchError(
+              "Chọn đủ ngày nhận và trả phòng từ 1 đến 30 đêm, bắt đầu từ hôm nay.",
+            );
+            return;
+          }
+          setSearchError("");
+          update(draft);
+        }}
+      >
+        <label className="field-stack room-keyword">
+          <span className="date-label">Tìm phòng</span>
+          <div className="search-keyword">
+            <Search size={19} />
+            <Input
+              aria-label="Tìm phòng theo tên hoặc loại phòng"
+              placeholder="Tìm phòng đôi, studio…"
+              value={draft.q}
+              onChange={(e) => editSearch({ q: e.target.value })}
+            />
+          </div>
+        </label>
+
         <GuestPicker
-          value={String(state.guests)}
-          onChange={(guests) => update({ guests: Number(guests) })}
+          label="Số khách"
+          value={String(draft.guests)}
+          onChange={(guests) => editSearch({ guests: Number(guests) })}
         />
         <Button
           variant="outline"
@@ -184,55 +203,53 @@ export default function RoomsExplorer({ initial }) {
         >
           <SlidersHorizontal size={18} /> Bộ lọc
         </Button>
-      </Card>
-      <Card className="listing-dates">
-        <div>
-          <strong>Bạn muốn nghỉ khi nào?</strong>
-          <p>Chọn ngày để tính giá tham khảo ở trang chi tiết.</p>
+        <div className="stay-dates">
+          <DateField
+            label="Nhận phòng"
+            value={draft.arrival}
+            min={today}
+            onChange={(arrival) =>
+              editSearch({
+                arrival,
+                departure:
+                  draft.departure && draft.departure > arrival
+                    ? draft.departure
+                    : "",
+              })
+            }
+          />
+          <DateField
+            label="Trả phòng"
+            value={draft.departure}
+            min={
+              draft.arrival
+                ? nextDay(draft.arrival)
+                : today
+                  ? nextDay(today)
+                  : ""
+            }
+            onChange={(departure) => editSearch({ departure })}
+          />
+          {(draft.arrival || draft.departure) && (
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Xóa ngày đã chọn"
+              onClick={() => editSearch({ arrival: "", departure: "" })}
+            >
+              <X size={17} />
+            </Button>
+          )}
         </div>
-        <DateField
-          label="Nhận phòng"
-          value={state.arrival}
-          min={today}
-          onChange={(arrival) =>
-            update({
-              arrival,
-              departure:
-                state.departure && state.departure > arrival
-                  ? state.departure
-                  : "",
-            })
-          }
-        />
-        <DateField
-          label="Trả phòng"
-          value={state.departure}
-          min={
-            state.arrival ? nextDay(state.arrival) : today ? nextDay(today) : ""
-          }
-          onChange={(departure) => update({ departure })}
-        />
-        {(state.arrival || state.departure) && (
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="Xóa ngày đã chọn"
-            onClick={() => update({ arrival: "", departure: "" })}
-          >
-            <X size={17} />
-          </Button>
-        )}
-      </Card>
-      {state.arrival &&
-        state.departure &&
-        (state.arrival < today ||
-          countNights(state.arrival, state.departure) < 1 ||
-          countNights(state.arrival, state.departure) > 30) && (
-          <p className="field-error" role="alert">
-            Chọn kỳ nghỉ từ 1 đến 30 đêm, bắt đầu từ hôm nay. Ngày trả cần sau
-            ngày nhận.
-          </p>
-        )}
+        <Button type="submit" className="apply-search">
+          <Search size={18} /> Tìm
+        </Button>
+      </form>
+      {searchError && (
+        <p className="field-error" role="alert">
+          {searchError}
+        </p>
+      )}
       {state.arrival && state.departure && (
         <div className="trip-summary">
           <Badge>
@@ -247,7 +264,10 @@ export default function RoomsExplorer({ initial }) {
             variant="ghost"
             size="icon"
             aria-label="Xóa ngày lưu trú"
-            onClick={() => update({ arrival: "", departure: "" })}
+            onClick={() => {
+              editSearch({ arrival: "", departure: "" });
+              update({ arrival: "", departure: "" });
+            }}
           >
             <X size={16} />
           </Button>
@@ -261,7 +281,7 @@ export default function RoomsExplorer({ initial }) {
           </DialogDescription>
           <div className="room-filter-panel">{renderFilters("mobile")}</div>
           <Button className="full-width" onClick={() => setShowFilters(false)}>
-            Xem {filtered.length} căn nhà
+            Xem {filtered.length} phòng
           </Button>
         </DialogContent>
       </Dialog>
@@ -273,7 +293,7 @@ export default function RoomsExplorer({ initial }) {
         >
           <div className="results-toolbar">
             <p aria-live="polite">
-              <strong>{filtered.length}</strong> chốn dừng chân
+              <strong>{filtered.length}</strong> phòng
             </p>
             <CustomSelect
               label="Sắp xếp"
@@ -308,16 +328,18 @@ export default function RoomsExplorer({ initial }) {
               </Button>
             </div>
           </div>
-          <StableRegion>
+          <StableRegion page={page}>
             {!filtered.length ? (
               <Card className="empty-state">
                 <Search size={30} />
-                <h3>Chưa tìm thấy căn nhà phù hợp</h3>
+                <h3>Chưa tìm thấy phòng phù hợp</h3>
                 <p>Thử giảm số khách, đổi mức giá hoặc bỏ bớt tiện nghi.</p>
                 <Button
                   onClick={() => {
                     const reset = parseRoomSearch({});
                     setState(reset);
+                    setDraft(searchFields(reset));
+                    setSearchError("");
                     window.history.replaceState(null, "", "/phong");
                   }}
                 >
@@ -326,44 +348,29 @@ export default function RoomsExplorer({ initial }) {
               </Card>
             ) : state.view === "map" ? (
               <div className="map-results">
-                <CustomSelect
-                  label="Khu vực trên bản đồ"
-                  id="map-area"
-                  value={mapArea}
-                  onValueChange={setMapArea}
-                  options={Object.keys(destinations)}
-                />
-                <LocationMap area={mapArea} compact />
+                <LocationMap compact />
                 <div className="map-room-list">
-                  {filtered
-                    .filter((r) => r.area === mapArea)
-                    .map((r) => (
-                      <Link
-                        key={r.id}
-                        className="map-room"
-                        href={`/phong/${r.slug}?${roomSearchParams(state)}`}
-                      >
-                        <img
-                          src={r.image}
-                          alt={r.name}
-                          width="100"
-                          height="80"
-                        />
-                        <span>
-                          <strong>{r.name}</strong>
-                          <small>
-                            {r.guests} khách · {money(r.price)} / đêm
-                          </small>
+                  {filtered.map((r) => (
+                    <Link
+                      key={r.id}
+                      className="map-room"
+                      href={`/phong/${r.slug}?${roomSearchParams(state)}`}
+                    >
+                      <img src={r.image} alt="" width="120" height="100" />
+                      <span>
+                        <strong>{r.name}</strong>
+                        <small>
+                          <Users size={14} />
+                          {r.guests} khách <BedDouble size={15} />
+                          {r.bedrooms} phòng ngủ
+                        </small>
+                        <span className="map-price">
+                          <b>{money(r.price)}</b> / đêm
                         </span>
-                        <ArrowRight size={18} />
-                      </Link>
-                    ))}
-                  {!filtered.some((r) => r.area === mapArea) && (
-                    <p className="muted">
-                      Không có kết quả ở khu vực này. Chọn khu vực khác hoặc đổi
-                      bộ lọc.
-                    </p>
-                  )}
+                      </span>
+                      <ArrowRight size={18} />
+                    </Link>
+                  ))}
                 </div>
               </div>
             ) : (
@@ -373,13 +380,11 @@ export default function RoomsExplorer({ initial }) {
                     <RoomCard
                       key={room.id}
                       room={room}
-                      trip={
-                        state.arrival ? roomSearchParams(state).toString() : ""
-                      }
+                      trip={roomSearchParams(state).toString()}
                     />
                   ))}
                 </div>
-                <div className="pagination">
+                <div className="pagination" aria-live="polite">
                   <Button
                     variant="outline"
                     disabled={page <= 1}

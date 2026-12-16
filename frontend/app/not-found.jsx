@@ -13,8 +13,7 @@ export default function NotFound() {
           trên bản đồ.
         </h1>
         <p>
-          Trang bạn tìm có thể đã đổi địa chỉ. Thử khám phá một căn nhà khác
-          nhé.
+          Trang bạn tìm có thể đã đổi địa chỉ. Thử khám phá một phòng khác nhé.
         </p>
         <Button asChild>
           <Link href="/phong">

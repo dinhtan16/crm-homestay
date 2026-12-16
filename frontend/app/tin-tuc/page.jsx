@@ -5,8 +5,8 @@ import { pageMetadata } from "../../src/lib/metadata";
 import NewsExplorer from "../../src/components/NewsExplorer";
 import { Badge } from "../../src/components/ui/card";
 export const metadata = pageMetadata(
-  "Tin tức & cảm hứng",
-  "Cẩm nang chọn homestay, gợi ý điểm đến Đà Lạt, Bảo Lộc, Măng Đen và những câu chuyện sống chậm từ MyStay.",
+  "Góc MyStay",
+  "Hướng dẫn chọn phòng và tính chi phí lưu trú tại MyStay Chơn Thành, Bình Phước.",
   "/tin-tuc",
 );
 export default function NewsPage() {
@@ -14,13 +14,13 @@ export default function NewsPage() {
   return (
     <main id="main-content" className="inner-page page-container">
       <div className="page-intro">
-        <span className="eyebrow">NHẬT KÝ NGOÀI KIA</span>
+        <span className="eyebrow">MYSTAY HOMESTAY</span>
         <h1>
-          Đi một chút.
-          <br />
-          <em>Mang về nhiều hơn.</em>
+          Hướng dẫn <em>lưu trú</em>
         </h1>
-        <p>Câu chuyện nhỏ, cẩm nang hữu ích và những lý do để bạn lên đường.</p>
+        <p>
+          Thông tin về phòng, chi phí và những điều cần biết khi nhận phòng.
+        </p>
       </div>
       <Link href={`/tin-tuc/${a.slug}`} className="featured-article">
         <img

@@ -38,7 +38,10 @@ test("plans reject past dates, zero nights, long stays and excess capacity", () 
 test("room filters combine capacity, price, amenities, favorites and accent-free search", () => {
   const base = parseRoomSearch({});
   assert.equal(filterRooms(rooms, { ...base, guests: 4 }).length, 3);
-  assert.equal(filterRooms(rooms, { ...base, q: "Da Lat" }).length, 3);
+  assert.equal(
+    filterRooms(rooms, { ...base, q: "Chon Thanh" }).length,
+    rooms.length,
+  );
   assert.equal(filterRooms(rooms, { ...base, budget: 1200000 }).length, 2);
   assert.equal(
     filterRooms(rooms, { ...base, amenities: ["Bồn tắm"] })[0].slug,
@@ -54,7 +57,7 @@ test("URL state round-trips and malformed query values fall back safely", () => 
   const state = {
     ...parseRoomSearch({}),
     q: "nhà",
-    area: "Đà Lạt",
+    area: "Chơn Thành, Bình Phước",
     amenities: ["Wi-Fi", "Ban công"],
     page: 2,
     guests: 2,
