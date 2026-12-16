@@ -1,0 +1,113 @@
+.navbar {
+  position: relative;
+  background-color: var(--ui-color-body);
+  height: 100%;
+  width: 100%;
+  padding: var(--ui-spacing-md);
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: var(--ui-spacing-md);
+  padding-top: 0;
+  margin-left: calc(var(--ui-spacing-md) * -1);
+  margin-right: calc(var(--ui-spacing-md) * -1);
+  color: light-dark(var(--ui-color-black), var(--ui-color-white));
+  border-bottom: 1px solid light-dark(var(--ui-color-gray-3), var(--ui-color-dark-4));
+}
+
+.header + .search {
+  margin-top: var(--ui-spacing-md);
+}
+.search {
+  padding: 8px var(--ui-spacing-sm);
+  border: 1px solid light-dark(var(--ui-color-gray-3), var(--ui-color-dark-4));
+  border-radius: var(--ui-radius-md);
+  color: var(--ui-color-dimmed);
+
+  &:hover {
+    background-color: light-dark(var(--ui-color-gray-0), var(--ui-color-dark-6));
+  }
+}
+
+.links {
+  flex: 1;
+  margin-left: calc(var(--ui-spacing-md) * -1);
+  margin-right: calc(var(--ui-spacing-md) * -1);
+}
+
+.linksInner {
+  padding: var(--ui-spacing-md);
+  padding-top: var(--ui-spacing-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer {
+  margin-left: calc(var(--ui-spacing-md) * -1);
+  margin-right: calc(var(--ui-spacing-md) * -1);
+  border-top: 1px solid light-dark(var(--ui-color-gray-3), var(--ui-color-dark-4));
+}
+
+/* Collapsed rail: tighter side padding so labels fit. */
+.navbar[data-compact] {
+  padding-left: var(--ui-spacing-xs);
+  padding-right: var(--ui-spacing-xs);
+
+  .header,
+  .links,
+  .footer {
+    margin-left: calc(var(--ui-spacing-xs) * -1);
+    margin-right: calc(var(--ui-spacing-xs) * -1);
+  }
+
+  .linksInner {
+    padding-left: var(--ui-spacing-xs);
+    padding-right: var(--ui-spacing-xs);
+  }
+}
+
+.toggle {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.navbar[data-brand] {
+  padding-top: 0;
+}
+.header {
+  height: 48px;
+  min-height: 48px;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.header > * {
+  width: 100%;
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ui-color-text);
+  cursor: pointer;
+}
+.toggleButton:hover {
+  opacity: 0.8;
+}
+.toggleButton:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

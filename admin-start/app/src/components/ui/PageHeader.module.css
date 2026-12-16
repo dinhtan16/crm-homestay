@@ -1,0 +1,31 @@
+.header {
+  position: sticky;
+  top: var(--template-header-height, 48px);
+  z-index: 20;
+  flex-shrink: 0;
+  margin-top: -8px;
+  margin-inline: calc(-1 * var(--page-header-gutter, 24px));
+  padding-inline: var(--page-header-gutter, 24px);
+  padding-block: 10px 8px;
+  background: transparent;
+}
+.header[data-stuck] {
+  background: var(--ui-color-body, #fff);
+  box-shadow:
+    0 1px 0 var(--ui-color-default-border),
+    0 4px 12px rgb(16 24 40 / 5%);
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+.titleGroup::before {
+  content: "";
+  flex: 0 0 4px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--ui-primary-color-filled);
+}

@@ -1,0 +1,379 @@
+:root {
+  --ui-font-size-h1: 36px;
+  --ui-font-size-h2: 30px;
+  --ui-font-size-h3: 24px;
+  --ui-font-size-h4: 20px;
+  --ui-font-size-h5: 18px;
+  --ui-font-size-h6: 16px;
+}
+.ui-badge-circle {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+.ui-badge-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  background: var(--ui-tone-fg, var(--ui-primary-color-light-color));
+}
+.ui-chip {
+  border: 1px solid var(--ui-color-default-border);
+  border-radius: 8px;
+  background: var(--ui-color-body);
+  padding: 6px 12px;
+  color: var(--ui-color-text);
+}
+.ui-chip[aria-pressed="true"] {
+  background: var(--ui-primary-color-light);
+  color: var(--ui-primary-color-light-color);
+  border-color: var(--ui-color-brandBlue-3);
+}
+
+:root {
+  --ui-color-red-light: #fef3f2;
+  --ui-shell-header-height: 48px;
+}
+@media (max-width: 767px) {
+  :root {
+    --ui-shell-header-height: 60px;
+  }
+}
+.ui-responsive[style*="--ui-pos-base:"] {
+  position: var(--ui-pos-base);
+}
+.ui-responsive[style*="--ui-top-base:"] {
+  top: var(--ui-top-base);
+}
+.ui-responsive[style*="--ui-bottom-base:"] {
+  bottom: var(--ui-bottom-base);
+}
+.ui-responsive[style*="--ui-left-base:"] {
+  left: var(--ui-left-base);
+}
+.ui-responsive[style*="--ui-right-base:"] {
+  right: var(--ui-right-base);
+}
+.ui-responsive[style*="--ui-opacity-base:"] {
+  opacity: var(--ui-opacity-base);
+}
+.ui-responsive[style*="--ui-direction-base:"] {
+  flex-direction: var(--ui-direction-base);
+}
+.ui-responsive[style*="--ui-align-base:"] {
+  align-items: var(--ui-align-base);
+}
+.ui-responsive[style*="--ui-justify-base:"] {
+  justify-content: var(--ui-justify-base);
+}
+.ui-responsive[style*="--ui-wrap-base:"] {
+  flex-wrap: var(--ui-wrap-base);
+}
+.ui-responsive[style*="--ui-px-base:"] {
+  padding-inline: var(--ui-px-base);
+}
+.ui-responsive[style*="--ui-py-base:"] {
+  padding-block: var(--ui-py-base);
+}
+.ui-responsive[style*="--ui-mx-base:"] {
+  margin-inline: var(--ui-mx-base);
+}
+.ui-responsive[style*="--ui-my-base:"] {
+  margin-block: var(--ui-my-base);
+}
+@media (min-width: 576px) {
+  .ui-responsive[style*="--ui-pos-xs:"] {
+    position: var(--ui-pos-xs);
+  }
+  .ui-responsive[style*="--ui-top-xs:"] {
+    top: var(--ui-top-xs);
+  }
+  .ui-responsive[style*="--ui-bottom-xs:"] {
+    bottom: var(--ui-bottom-xs);
+  }
+  .ui-responsive[style*="--ui-left-xs:"] {
+    left: var(--ui-left-xs);
+  }
+  .ui-responsive[style*="--ui-right-xs:"] {
+    right: var(--ui-right-xs);
+  }
+  .ui-responsive[style*="--ui-opacity-xs:"] {
+    opacity: var(--ui-opacity-xs);
+  }
+  .ui-responsive[style*="--ui-direction-xs:"] {
+    flex-direction: var(--ui-direction-xs);
+  }
+  .ui-responsive[style*="--ui-align-xs:"] {
+    align-items: var(--ui-align-xs);
+  }
+  .ui-responsive[style*="--ui-justify-xs:"] {
+    justify-content: var(--ui-justify-xs);
+  }
+  .ui-responsive[style*="--ui-wrap-xs:"] {
+    flex-wrap: var(--ui-wrap-xs);
+  }
+  .ui-responsive[style*="--ui-px-xs:"] {
+    padding-inline: var(--ui-px-xs);
+  }
+  .ui-responsive[style*="--ui-py-xs:"] {
+    padding-block: var(--ui-py-xs);
+  }
+  .ui-responsive[style*="--ui-mx-xs:"] {
+    margin-inline: var(--ui-mx-xs);
+  }
+  .ui-responsive[style*="--ui-my-xs:"] {
+    margin-block: var(--ui-my-xs);
+  }
+}
+@media (min-width: 768px) {
+  .ui-responsive[style*="--ui-pos-sm:"] {
+    position: var(--ui-pos-sm);
+  }
+  .ui-responsive[style*="--ui-top-sm:"] {
+    top: var(--ui-top-sm);
+  }
+  .ui-responsive[style*="--ui-bottom-sm:"] {
+    bottom: var(--ui-bottom-sm);
+  }
+  .ui-responsive[style*="--ui-left-sm:"] {
+    left: var(--ui-left-sm);
+  }
+  .ui-responsive[style*="--ui-right-sm:"] {
+    right: var(--ui-right-sm);
+  }
+  .ui-responsive[style*="--ui-opacity-sm:"] {
+    opacity: var(--ui-opacity-sm);
+  }
+  .ui-responsive[style*="--ui-direction-sm:"] {
+    flex-direction: var(--ui-direction-sm);
+  }
+  .ui-responsive[style*="--ui-align-sm:"] {
+    align-items: var(--ui-align-sm);
+  }
+  .ui-responsive[style*="--ui-justify-sm:"] {
+    justify-content: var(--ui-justify-sm);
+  }
+  .ui-responsive[style*="--ui-wrap-sm:"] {
+    flex-wrap: var(--ui-wrap-sm);
+  }
+  .ui-responsive[style*="--ui-px-sm:"] {
+    padding-inline: var(--ui-px-sm);
+  }
+  .ui-responsive[style*="--ui-py-sm:"] {
+    padding-block: var(--ui-py-sm);
+  }
+  .ui-responsive[style*="--ui-mx-sm:"] {
+    margin-inline: var(--ui-mx-sm);
+  }
+  .ui-responsive[style*="--ui-my-sm:"] {
+    margin-block: var(--ui-my-sm);
+  }
+}
+@media (min-width: 992px) {
+  .ui-responsive[style*="--ui-pos-md:"] {
+    position: var(--ui-pos-md);
+  }
+  .ui-responsive[style*="--ui-top-md:"] {
+    top: var(--ui-top-md);
+  }
+  .ui-responsive[style*="--ui-bottom-md:"] {
+    bottom: var(--ui-bottom-md);
+  }
+  .ui-responsive[style*="--ui-left-md:"] {
+    left: var(--ui-left-md);
+  }
+  .ui-responsive[style*="--ui-right-md:"] {
+    right: var(--ui-right-md);
+  }
+  .ui-responsive[style*="--ui-opacity-md:"] {
+    opacity: var(--ui-opacity-md);
+  }
+  .ui-responsive[style*="--ui-direction-md:"] {
+    flex-direction: var(--ui-direction-md);
+  }
+  .ui-responsive[style*="--ui-align-md:"] {
+    align-items: var(--ui-align-md);
+  }
+  .ui-responsive[style*="--ui-justify-md:"] {
+    justify-content: var(--ui-justify-md);
+  }
+  .ui-responsive[style*="--ui-wrap-md:"] {
+    flex-wrap: var(--ui-wrap-md);
+  }
+  .ui-responsive[style*="--ui-px-md:"] {
+    padding-inline: var(--ui-px-md);
+  }
+  .ui-responsive[style*="--ui-py-md:"] {
+    padding-block: var(--ui-py-md);
+  }
+  .ui-responsive[style*="--ui-mx-md:"] {
+    margin-inline: var(--ui-mx-md);
+  }
+  .ui-responsive[style*="--ui-my-md:"] {
+    margin-block: var(--ui-my-md);
+  }
+}
+@media (min-width: 1200px) {
+  .ui-responsive[style*="--ui-pos-lg:"] {
+    position: var(--ui-pos-lg);
+  }
+  .ui-responsive[style*="--ui-top-lg:"] {
+    top: var(--ui-top-lg);
+  }
+  .ui-responsive[style*="--ui-bottom-lg:"] {
+    bottom: var(--ui-bottom-lg);
+  }
+  .ui-responsive[style*="--ui-left-lg:"] {
+    left: var(--ui-left-lg);
+  }
+  .ui-responsive[style*="--ui-right-lg:"] {
+    right: var(--ui-right-lg);
+  }
+  .ui-responsive[style*="--ui-opacity-lg:"] {
+    opacity: var(--ui-opacity-lg);
+  }
+  .ui-responsive[style*="--ui-direction-lg:"] {
+    flex-direction: var(--ui-direction-lg);
+  }
+  .ui-responsive[style*="--ui-align-lg:"] {
+    align-items: var(--ui-align-lg);
+  }
+  .ui-responsive[style*="--ui-justify-lg:"] {
+    justify-content: var(--ui-justify-lg);
+  }
+  .ui-responsive[style*="--ui-wrap-lg:"] {
+    flex-wrap: var(--ui-wrap-lg);
+  }
+  .ui-responsive[style*="--ui-px-lg:"] {
+    padding-inline: var(--ui-px-lg);
+  }
+  .ui-responsive[style*="--ui-py-lg:"] {
+    padding-block: var(--ui-py-lg);
+  }
+  .ui-responsive[style*="--ui-mx-lg:"] {
+    margin-inline: var(--ui-mx-lg);
+  }
+  .ui-responsive[style*="--ui-my-lg:"] {
+    margin-block: var(--ui-my-lg);
+  }
+}
+@media (min-width: 1408px) {
+  .ui-responsive[style*="--ui-pos-xl:"] {
+    position: var(--ui-pos-xl);
+  }
+  .ui-responsive[style*="--ui-top-xl:"] {
+    top: var(--ui-top-xl);
+  }
+  .ui-responsive[style*="--ui-bottom-xl:"] {
+    bottom: var(--ui-bottom-xl);
+  }
+  .ui-responsive[style*="--ui-left-xl:"] {
+    left: var(--ui-left-xl);
+  }
+  .ui-responsive[style*="--ui-right-xl:"] {
+    right: var(--ui-right-xl);
+  }
+  .ui-responsive[style*="--ui-opacity-xl:"] {
+    opacity: var(--ui-opacity-xl);
+  }
+  .ui-responsive[style*="--ui-direction-xl:"] {
+    flex-direction: var(--ui-direction-xl);
+  }
+  .ui-responsive[style*="--ui-align-xl:"] {
+    align-items: var(--ui-align-xl);
+  }
+  .ui-responsive[style*="--ui-justify-xl:"] {
+    justify-content: var(--ui-justify-xl);
+  }
+  .ui-responsive[style*="--ui-wrap-xl:"] {
+    flex-wrap: var(--ui-wrap-xl);
+  }
+  .ui-responsive[style*="--ui-px-xl:"] {
+    padding-inline: var(--ui-px-xl);
+  }
+  .ui-responsive[style*="--ui-py-xl:"] {
+    padding-block: var(--ui-py-xl);
+  }
+  .ui-responsive[style*="--ui-mx-xl:"] {
+    margin-inline: var(--ui-mx-xl);
+  }
+  .ui-responsive[style*="--ui-my-xl:"] {
+    margin-block: var(--ui-my-xl);
+  }
+}
+
+[data-print-surface] {
+  color-scheme: light;
+  --ui-color-gray-0: #fafafa;
+  --ui-color-gray-1: #f5f5f5;
+  --ui-color-gray-2: #e9eaeb;
+  --ui-color-gray-3: #d5d7da;
+  --ui-color-gray-4: #a4a7ae;
+  --ui-color-gray-5: #717680;
+  --ui-color-gray-6: #535862;
+  --ui-color-gray-7: #414651;
+  --ui-color-gray-8: #252b37;
+  --ui-color-gray-9: #181d27;
+
+  --ui-color-body: #fff;
+  --ui-color-text: #181d27;
+  --ui-color-black: #181d27;
+  --ui-color-white: #fff;
+  --ui-color-dimmed: #717680;
+  --ui-color-default-border: #e9eaeb;
+  --ui-color-default-hover: #fafafa;
+  background: #fff;
+  color: #181d27;
+}
+
+.ui-search-result {
+  color: var(--ui-color-text);
+}
+.ui-tags-input input {
+  color: var(--ui-color-text);
+  background: transparent;
+}
+.ui-dropzone:hover,
+.ui-dropzone[data-drag-state="accept"],
+.ui-search-result:hover,
+.ui-search-result:focus-visible,
+.ui-chip[aria-pressed="true"] {
+  background: var(--ui-primary-color-light);
+  color: var(--ui-primary-color-light-color);
+  border-color: var(--ui-primary-color-filled);
+}
+
+.ui-dialog-layout {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  min-height: 0;
+}
+.ui-dialog-layout > .ui-dialog-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ui-dialog-footer {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  border-top: 1px solid var(--ui-color-default-border);
+  background: var(--ui-color-body);
+  box-shadow: 0 -6px 10px -10px rgb(0 0 0 / 0.12);
+  z-index: 2;
+}
+.ui-dialog-footer:empty {
+  display: none;
+}
+.ui-dialog-footer .ui-form-actions,
+.ui-dialog-footer .ui-modal-footer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ui-button[data-action-variant="outline"] {
+  --tw-ring-color: currentColor;
+}

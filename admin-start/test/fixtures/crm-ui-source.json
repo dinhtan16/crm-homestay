@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/dinhtan16/crm-admin",
+  "commit": "733cf60",
+  "files": {
+    "components/layout/AdminShell.module.css": "5a0adc3a9318b729ad48b4dc56d5f05898ef317f3ef4acb4d7a98dddc64b90a1",
+    "components/layout/NavbarNested.module.css": "195d03423e4c734cc46377f4ec33825926d8a5a4c4b8b66b65eea63961f76f10",
+    "components/layout/NavbarLinksGroup.module.css": "578d265f43bc6b037b56a267f7f70e5a8b2efae3a8288a21fc45ad5f553489fa",
+    "components/layout/template/TemplateFrame.module.css": "f4238ec1fa9ebb61839e8946a514e7f2af940848d9ef8fc50591653b5b865cdb",
+    "components/layout/template/TemplateNavigation.module.css": "2e2d53cb635f62a23d5a1bbf4306054734395b83fd2025f260acbb79a438239a",
+    "components/layout/template/TemplateTabbedNavigation.module.css": "682b617426ee2b6a89188faacfc1c5db2ee4484a604b45e73a0c672108093927",
+    "components/layout/template/TemplateCustomizer.module.css": "c5b0e9adfe57b779d7691117a3ed9a9e4afc0ff785edb598f2fdbe7710c8c60f",
+    "components/layout/template/template-theme.css": "148f4e7a66a910bc6cc87a67fd9c0a2e781bf4f4bbe45c4d7a5b565e7010379b",
+    "components/ui/PageHeader.module.css": "3623c7541be185fd29d548f8219ebfeb5c1d35650c4e4ee82c425b33b20befb0",
+    "components/ui/StatRow.module.css": "16772d284a5c39aa97f12794c6d2870f92e324c363ebcca26610ef31c5ec4683",
+    "lib/templatePreferences.ts": "a3797dccec9ad1a84f6677c33c8b82c09346b24a02565072ff3a81224708e05c",
+    "lib/localStore.ts": "05c427e368f9f82e061a3da989baba245ba0d2960acaec29e053df79a62ae637"
+  }
+}
