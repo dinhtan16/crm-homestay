@@ -2020,9 +2020,6 @@ h3 {
   max-width: 400px;
   margin: 0;
 }
-.map-heading .ui-button {
-  font-size: 12px;
-}
 .location-map {
   padding: 25px;
   border: 1px solid var(--night-edge, #ead9cb);
@@ -2084,18 +2081,6 @@ h3 {
 .compact-map .map-heading p {
   color: var(--room-muted);
   max-width: none;
-}
-.compact-map .map-heading .ui-button {
-  background: var(--night-green, var(--room-ink));
-  color: white;
-  border: none;
-  border-radius: 24px;
-  padding: 12px 18px;
-  gap: 8px;
-  font-size: 13px;
-}
-.compact-map .map-heading .ui-button:hover {
-  background: #346554;
 }
 .compact-map iframe {
   height: clamp(270px, 32vh, 370px);
@@ -2353,9 +2338,6 @@ h3 {
 }
 .detail-main .map-heading {
   display: block;
-}
-.detail-main .map-heading .ui-button {
-  margin-top: 15px;
 }
 .booking-planner {
   padding: 25px;
@@ -3024,9 +3006,6 @@ h3 {
   .map-heading {
     display: block;
   }
-  .map-heading .ui-button {
-    margin-top: 15px;
-  }
   .map-room-list {
     grid-template-columns: 1fr;
   }
@@ -3313,10 +3292,6 @@ h3 {
   }
   .location-map iframe {
     height: 310px;
-  }
-  .map-heading .ui-button {
-    white-space: normal;
-    font-size: 11px;
   }
   .detail-heading {
     margin-top: 26px;
@@ -6303,9 +6278,6 @@ html:has(.room-fullscreen:not([hidden])) {
     width: 36px;
     height: 36px;
     padding: 8px;
-  }
-  .compact-map .map-heading .ui-button {
-    margin: 0;
   }
   .map-room {
     gap: 10px;

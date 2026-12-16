@@ -1,6 +1,5 @@
-import { MapPin, Navigation } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { locationName } from "../data/content";
-import { Button } from "./ui/button";
 export default function LocationMap({ area = locationName, compact = false }) {
   return (
     <section className={`location-map ${compact ? "compact-map" : ""}`}>
@@ -17,16 +16,6 @@ export default function LocationMap({ area = locationName, compact = false }) {
               : "Vui lòng xác nhận địa chỉ cụ thể với MyStay trước khi đến."}
           </p>
         </div>
-        <Button asChild variant="outline">
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(area + ", Việt Nam")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Navigation size={16} />{" "}
-            {compact ? "Mở Google Maps" : "Xem khu vực"}
-          </a>
-        </Button>
       </div>
       <iframe
         key={area}
