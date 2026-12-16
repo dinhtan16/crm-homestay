@@ -1,4 +1,4 @@
-# Raus Homestay — Next.js
+# MyStay Homestay — Next.js
 
 Frontend React sử dụng Next.js App Router, render HTML nội dung trang chủ ở server, giữ tìm kiếm và yêu thích tương tác trên client.
 
@@ -17,8 +17,10 @@ Có title/description tiếng Việt, canonical, Open Graph, Twitter card, ảnh
 
 Đặt `NEXT_PUBLIC_SITE_URL` thành domain HTTPS thật **trước khi build** để canonical và sitemap đúng. Xem `.env.example`. Khi chưa đặt domain, robots chặn index và sitemap rỗng để tránh index URL localhost. Không thêm schema đánh giá, tồn phòng hay giá bán vì hiện chỉ có dữ liệu mẫu.
 
-Có lọc điểm đến/loại nhà, yêu thích lưu trong trình duyệt, xem chi tiết và tính giá theo ngày. Chưa có API phòng trống, đăng nhập, tạo booking hoặc thanh toán. Ảnh dùng Unsplash, font dùng Google Fonts.
+Có lọc điểm đến/loại nhà, yêu thích lưu trong trình duyệt, xem chi tiết và tính giá theo ngày. Chưa có API phòng trống, đăng nhập, tạo booking hoặc thanh toán. Ảnh dùng Unsplash, font Google Sans được self-host trong repo.
 
 Có thể chạy các lệnh pnpm từ thư mục gốc repo hoặc frontend.
 
 Development và production chạy tại http://localhost:3456.
+
+Giao diện tông cam nhẹ, Google Sans local (giấy phép OFL kèm theo), Lenis cuộn mượt và tôn trọng prefers-reduced-motion. Ô ngày hiển thị dd/mm/yyyy, mở lịch gốc thiết bị; ngày trả phòng tối thiểu là ngày sau nhận phòng.

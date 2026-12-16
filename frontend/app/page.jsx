@@ -5,7 +5,7 @@ export default function HomePage() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Raus',
+    name: 'MyStay',
     url: siteUrl,
     inLanguage: 'vi-VN',
     description: 'Khám phá homestay và cabin giữa thiên nhiên tại Đà Lạt và Bảo Lộc.',
