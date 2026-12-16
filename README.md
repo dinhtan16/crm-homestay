@@ -23,4 +23,4 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Frontend quản trị chạy tại `http://localhost:3300`, API tại `http://localhost:3301`. Mặc định dữ liệu mẫu chỉ đọc. `pnpm dev` tại root vẫn chạy frontend homestay hiện có ở cổng 3456.
+Frontend quản trị chạy tại `http://localhost:3232`, API tại `http://localhost:3301`. Mặc định dữ liệu mẫu chỉ đọc. `pnpm dev` tại root vẫn chạy frontend homestay hiện có ở cổng 3456.

@@ -3,7 +3,7 @@ export default defineConfig({
   testDir: "./test/browser",
   fullyParallel: false,
   use: {
-    baseURL: "http://127.0.0.1:3300",
+    baseURL: "http://127.0.0.1:3232",
     launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH },
   },
   webServer: [
@@ -15,9 +15,9 @@ export default defineConfig({
     },
     {
       command: "node app/.output/server/index.mjs",
-      url: "http://127.0.0.1:3300",
+      url: "http://127.0.0.1:3232",
       env: {
-        PORT: "3300",
+        PORT: "3232",
         HOSTNAME: "0.0.0.0",
         ADMIN_DATA_SOURCE: "demo",
         ADMIN_API_URL: "http://127.0.0.1:3301",

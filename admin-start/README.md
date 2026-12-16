@@ -18,7 +18,7 @@ cp api/.env.example api/.env
 pnpm dev
 ```
 
-Frontend: `http://localhost:3300`; API nội bộ: `http://localhost:3301`. Mặc định dùng dữ liệu mẫu có nhãn, không ghi vào database và luôn noindex. Không có thao tác tạo/sửa/xóa hoặc đăng nhập giả.
+Frontend: `http://localhost:3232`; API nội bộ: `http://localhost:3301`. Mặc định dùng dữ liệu mẫu có nhãn, không ghi vào database và luôn noindex. Không có thao tác tạo/sửa/xóa hoặc đăng nhập giả.
 
 Các trang:
 
@@ -68,7 +68,7 @@ pnpm build
 # Chạy API trong terminal thứ nhất
 pnpm --filter @admin-start/api start
 # Chạy frontend trong terminal thứ hai
-PORT=3300 pnpm --filter @admin-start/app start
+PORT=3232 pnpm --filter @admin-start/app start
 ```
 
 Frontend xuất Node server tại `app/.output/server/index.mjs`; API xuất Next standalone tại `api/.next/standalone/api/server.js`. Production dùng biến môi trường của process. Không sao chép `.env` vào image.
@@ -79,7 +79,7 @@ Frontend xuất Node server tại `app/.output/server/index.mjs`; API xuất Nex
 docker compose up --build -d
 ```
 
-Compose chỉ publish app lên loopback `127.0.0.1:3300` và PostgreSQL local `127.0.0.1:5544`; API ở mạng nội bộ. Cấu hình TLS/gateway ở phía trước app khi dùng dữ liệu thật. Reverse proxy phải tắt response buffering cho HTML để giữ streaming.
+Compose chỉ publish app lên loopback `127.0.0.1:3232` và PostgreSQL local `127.0.0.1:5544`; API ở mạng nội bộ. Cấu hình TLS/gateway ở phía trước app khi dùng dữ liệu thật. Reverse proxy phải tắt response buffering cho HTML để giữ streaming.
 
 Nitro `preset: "node-server"` trong `app/vite.config.ts` là ranh giới triển khai. Khi đổi nền tảng, đổi adapter/cấu hình runtime và kiểm tra khả năng streaming; giữ nguyên route/loader/server-function. Backend PostgreSQL hiện nhắm Node.js, không nhắm Edge.
 

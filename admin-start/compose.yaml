@@ -4,7 +4,7 @@ services:
       context: .
       target: app
     ports:
-      - "127.0.0.1:3300:3300"
+      - "127.0.0.1:3232:3232"
     environment:
       ADMIN_DATA_SOURCE: ${ADMIN_DATA_SOURCE:-demo}
       ADMIN_API_URL: http://api:3301

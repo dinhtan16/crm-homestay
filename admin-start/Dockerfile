@@ -7,10 +7,10 @@ RUN pnpm build
 
 FROM node:24-bookworm-slim AS app
 WORKDIR /app
-ENV NODE_ENV=production PORT=3300 HOST=0.0.0.0
+ENV NODE_ENV=production PORT=3232 HOST=0.0.0.0
 COPY --from=build --chown=node:node /app/app/.output ./.output
 USER node
-EXPOSE 3300
+EXPOSE 3232
 CMD ["node", ".output/server/index.mjs"]
 
 FROM node:24-bookworm-slim AS api

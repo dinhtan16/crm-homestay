@@ -2,7 +2,7 @@
 
 Checks completed for this isolated workspace:
 
-- `pnpm dev`: smoke-tested both services; frontend SSR and Next.js product API returned HTTP 200, including frontend access via the machine non-loopback interface.
+- `pnpm dev`: smoke-tested admin on port 3232 and its API; frontend SSR and Next.js product API returned HTTP 200, including frontend access via the machine non-loopback interface.
 - `pnpm lint` and `pnpm typecheck`: passed.
 - `pnpm test`: 5 contract/filter/aggregation/source-parity/preference tests passed.
 - `pnpm build`: Next.js API and TanStack Start Node production output built successfully.
