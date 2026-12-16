@@ -5602,6 +5602,16 @@ a {
   background: #fffaf3;
   border-radius: inherit;
 }
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .site-header[data-scrolling]:not(:has(:focus-visible)) {
+    transform: translate(-50%, calc(-100% - 36px));
+    transition-duration: 210ms;
+    transition-timing-function: ease-in-out;
+  }
+}
 @media (max-width: 800px) {
   .site-header {
     top: 10px;

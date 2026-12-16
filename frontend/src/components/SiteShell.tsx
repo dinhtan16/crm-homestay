@@ -60,6 +60,29 @@ export default function SiteShell({ children }: React.PropsWithChildren) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
+    const header = headerRef.current;
+    if (desktop || menu || !header) return;
+
+    let idleTimer: number | undefined;
+    const reveal = () => {
+      window.clearTimeout(idleTimer);
+      idleTimer = undefined;
+      header.removeAttribute("data-scrolling");
+    };
+    const onScroll = () => {
+      if (window.scrollY <= 0) return reveal();
+      if (idleTimer === undefined) header.setAttribute("data-scrolling", "");
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(reveal, 160);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      reveal();
+    };
+  }, [desktop, menu, pathname]);
+
+  useEffect(() => {
     if (!desktop) return;
     const header = headerRef.current!;
     const surfaces =
