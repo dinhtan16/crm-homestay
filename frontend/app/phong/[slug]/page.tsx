@@ -10,6 +10,11 @@ import {
 } from "../../../src/components/RoomExperience";
 import LocationMap from "../../../src/components/LocationMap";
 import RoomCard from "../../../src/components/RoomCard";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselControls,
+} from "../../../src/components/ui/carousel";
 import Faq from "../../../src/components/Faq";
 import { Badge } from "../../../src/components/ui/card";
 export function generateStaticParams() {
@@ -121,16 +126,16 @@ export default async function RoomPage({
           </div>
           <Link href="/phong">Xem tất cả ↗</Link>
         </div>
-        <div className="cards">
-          {[
-            ...rooms.filter((r) => r.id !== room.id && r.area === room.area),
-            ...rooms.filter((r) => r.id !== room.id && r.area !== room.area),
-          ]
-            .slice(0, 3)
-            .map((r) => (
-              <RoomCard key={r.id} room={r} />
-            ))}
-        </div>
+        <Carousel label="Các phòng khác tại MyStay" className="rooms-carousel">
+          <CarouselContent>
+            {rooms
+              .filter((other) => other.id !== room.id)
+              .map((other) => (
+                <RoomCard key={other.id} room={other} />
+              ))}
+          </CarouselContent>
+          <CarouselControls />
+        </Carousel>
       </section>
     </main>
   );
