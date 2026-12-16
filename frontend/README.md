@@ -27,7 +27,7 @@ http://localhost:3456 · Production: `pnpm build` rồi `pnpm start`.
 
 Component có thể chỉnh sửa trong `src/components/ui/`, theo cấu trúc shadcn: Button (Slot/CVA), Input, Textarea, Card, Badge, Select/Popover/Dialog/Accordion (Radix), Calendar (React Day Picker). CSS custom đồng bộ MyStay trong `src/style.css`.
 
-Guest Picker có preset, tăng/giảm và nhập số nguyên 1–20. Date Picker có lịch tiếng Việt, hiển thị dd/mm/yyyy và nhập tay (tự thêm dấu `/`, kiểm tra ngày thật và ngày tối thiểu).
+Guest Picker có preset, tăng/giảm và nhập số nguyên 1–20. Chọn ngày trên lịch tiếng Việt, hiển thị dd/mm/yyyy. Các ngày trước ngày tối thiểu bị vô hiệu hóa.
 
 ## SEO
 
