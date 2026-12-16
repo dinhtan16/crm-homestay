@@ -20,3 +20,5 @@ Có title/description tiếng Việt, canonical, Open Graph, Twitter card, ảnh
 Có lọc điểm đến/loại nhà, yêu thích lưu trong trình duyệt, xem chi tiết và tính giá theo ngày. Chưa có API phòng trống, đăng nhập, tạo booking hoặc thanh toán. Ảnh dùng Unsplash, font dùng Google Fonts.
 
 Có thể chạy các lệnh pnpm từ thư mục gốc repo hoặc frontend.
+
+Development và production chạy tại http://localhost:3456.
