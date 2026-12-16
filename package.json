@@ -1,0 +1,10 @@
+{
+  "name": "crm-homestay",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "pnpm --filter raus-homestay dev",
+    "build": "pnpm --filter raus-homestay build",
+    "start": "pnpm --filter raus-homestay start"
+  }
+}

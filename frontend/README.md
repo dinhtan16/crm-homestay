@@ -1,14 +1,22 @@
-# Raus Homestay
+# Raus Homestay — Next.js
 
-Frontend đặt homestay bằng React + Vite. Phong cách cabin ấm áp, nền giấy kem, typography serif và ảnh lớn, dựa trên phần mô tả style hiện có.
+Frontend React sử dụng Next.js App Router, render HTML nội dung trang chủ ở server, giữ tìm kiếm và yêu thích tương tác trên client.
 
-## Chạy local
+## Chạy
 
 ```sh
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Build production: `npm run build`. Preview: `npm run preview`.
+Production: `pnpm build` rồi `pnpm start` (Node.js >= 20.9).
 
-Tìm kiếm theo điểm đến, lọc loại nhà, lưu yêu thích trên trình duyệt và mở chi tiết để tính giá theo ngày. Dữ liệu và giá là mẫu; chưa có API tồn phòng, đăng nhập, đặt phòng hoặc thanh toán. Ảnh dùng URL Unsplash; font dùng Google Fonts và cần kết nối mạng.
+## SEO
+
+Có title/description tiếng Việt, canonical, Open Graph, Twitter card, ảnh chia sẻ sinh tại `/opengraph-image`, WebSite JSON-LD, `/sitemap.xml` và `/robots.txt`.
+
+Đặt `NEXT_PUBLIC_SITE_URL` thành domain HTTPS thật **trước khi build** để canonical và sitemap đúng. Xem `.env.example`. Khi chưa đặt domain, robots chặn index và sitemap rỗng để tránh index URL localhost. Không thêm schema đánh giá, tồn phòng hay giá bán vì hiện chỉ có dữ liệu mẫu.
+
+Có lọc điểm đến/loại nhà, yêu thích lưu trong trình duyệt, xem chi tiết và tính giá theo ngày. Chưa có API phòng trống, đăng nhập, tạo booking hoặc thanh toán. Ảnh dùng Unsplash, font dùng Google Fonts.
+
+Có thể chạy các lệnh pnpm từ thư mục gốc repo hoặc frontend.
