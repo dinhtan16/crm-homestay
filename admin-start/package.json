@@ -1,0 +1,30 @@
+{
+  "name": "congdong-admin-start",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @admin-start/app --filter @admin-start/api dev",
+    "build": "pnpm --filter @admin-start/api build && pnpm --filter @admin-start/app build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint app/src api/src api/test api/scripts contracts/src test playwright.config.ts",
+    "test": "tsx --test test/contracts.test.ts test/ui-source.test.ts",
+    "format": "prettier --write .",
+    "test:http": "tsx --test test/http.test.ts",
+    "test:e2e": "playwright test",
+    "test:postgres": "tsx --test api/test/postgres.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "tsx": "^4.21.0",
+    "prettier": "^3.7.3",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.57.0",
+    "@eslint/js": "^9.39.0",
+    "globals": "^17.0.0",
+    "@types/node": "^24.0.0",
+    "@playwright/test": "^1.58.0"
+  }
+}

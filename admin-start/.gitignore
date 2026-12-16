@@ -1,0 +1,14 @@
+.output/
+.nitro/
+.tanstack/
+.next/
+dist/
+node_modules/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+coverage/
+.DS_Store

@@ -1,0 +1,124 @@
+.control {
+  font-weight: 500;
+  display: block;
+  width: 100%;
+  padding: 6px var(--ui-spacing-sm);
+  color: var(--ui-color-text);
+  font-size: var(--ui-font-size-sm);
+  border-radius: var(--ui-radius-md);
+
+  &:hover {
+    background-color: light-dark(var(--ui-color-gray-0), var(--ui-color-dark-7));
+    color: light-dark(var(--ui-color-black), var(--ui-color-dark-0));
+  }
+
+  &[data-active] {
+    background-color: var(--sidebar-selected-bg, var(--ui-primary-color-light));
+    color: var(--sidebar-selected-text, var(--ui-primary-color-light-color));
+  }
+}
+
+.link {
+  position: relative;
+  --branch-color: var(--ui-color-default-border);
+  font-weight: 500;
+  display: block;
+  text-decoration: none;
+  padding: 1px 0 1px 16px;
+  margin-left: 21px;
+  font-size: var(--ui-font-size-sm);
+  color: light-dark(var(--ui-color-gray-7), var(--ui-color-dark-0));
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid var(--branch-color);
+  }
+
+  &:last-child::before {
+    bottom: 50%;
+  }
+
+  &::after {
+    z-index: 1;
+    top: 0;
+    width: 14px;
+    height: 50%;
+    border-left: 1px solid var(--branch-color);
+    border-bottom: 1px solid var(--branch-color);
+    border-bottom-left-radius: 12px;
+  }
+
+  &:hover .linkLabel {
+    background-color: light-dark(var(--ui-color-gray-0), var(--ui-color-dark-7));
+  }
+
+  &[data-active] .linkLabel {
+    background-color: var(--sidebar-selected-bg, var(--ui-primary-color-light));
+    color: var(--sidebar-selected-text, var(--ui-primary-color-light-color));
+    font-weight: 700;
+  }
+}
+
+.linkLabel {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.link[href$="/san-pham/them-moi"] .linkLabel {
+  padding-inline: 5px 1px;
+}
+
+.chevron {
+  transition: transform 200ms ease;
+}
+
+/* Collapsed navbar item: icon over a short, centred label. */
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 8px 4px;
+  color: var(--ui-color-text);
+  border-radius: var(--ui-radius-md);
+
+  &:hover {
+    background-color: light-dark(var(--ui-color-gray-0), var(--ui-color-dark-7));
+  }
+
+  &[data-active] {
+    background-color: var(--sidebar-selected-bg, var(--ui-primary-color-light));
+    color: var(--sidebar-selected-text, var(--ui-primary-color-light-color));
+  }
+
+  &[data-active] .railIcon {
+    --ui-primary-color-light: color-mix(in srgb, currentColor 16%, transparent);
+    --ui-primary-color-light-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+.activeLine {
+  position: absolute;
+  top: 0;
+  left: 21px;
+  z-index: 4;
+  overflow: visible;
+  pointer-events: none;
+}
