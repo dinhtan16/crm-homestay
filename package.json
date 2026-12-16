@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "pnpm --filter raus-homestay dev",
     "build": "pnpm --filter raus-homestay build",
-    "start": "pnpm --filter raus-homestay start"
+    "start": "pnpm --filter raus-homestay start",
+    "test": "pnpm --filter raus-homestay test"
   }
 }

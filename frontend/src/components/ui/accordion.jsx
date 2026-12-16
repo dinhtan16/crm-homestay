@@ -1,0 +1,7 @@
+'use client';
+import * as AccordionPrimitive from '@radix-ui/react-accordion';
+import { ChevronDown } from 'lucide-react';
+export const Accordion = AccordionPrimitive.Root;
+export function AccordionItem({ children, ...props }) { return <AccordionPrimitive.Item className="ui-accordion-item" {...props}>{children}</AccordionPrimitive.Item>; }
+export function AccordionTrigger({ children, ...props }) { return <AccordionPrimitive.Header className="ui-accordion-header"><AccordionPrimitive.Trigger className="ui-accordion-trigger" {...props}>{children}<ChevronDown size={19}/></AccordionPrimitive.Trigger></AccordionPrimitive.Header>; }
+export function AccordionContent({ children, ...props }) { return <AccordionPrimitive.Content className="ui-accordion-content" {...props}><div>{children}</div></AccordionPrimitive.Content>; }

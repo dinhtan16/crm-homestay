@@ -1,0 +1,19 @@
+'use client';
+import { createContext, useContext, useEffect, useState, useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import Lenis from 'lenis';
+import { ArrowUpRight, Heart, Menu, X, ArrowUp } from 'lucide-react';
+import { Button } from './ui/button';
+const FavoritesContext = createContext(null);
+export function useFavorites() { return useContext(FavoritesContext); }
+export default function SiteShell({ children }) {
+ const pathname=usePathname();const [menu,setMenu]=useState(false);const [saved,setSaved]=useState([]);const lenis=useRef(null);
+ useEffect(()=>{try{const value=JSON.parse(localStorage.getItem('mystay-favorites')||localStorage.getItem('raus-favorites')||'[]');if(Array.isArray(value))setSaved(value.filter(Number.isInteger));}catch{}
+ const sync=e=>{if(e.key==='mystay-favorites'){try{const value=JSON.parse(e.newValue||'[]');setSaved(Array.isArray(value)?value.filter(Number.isInteger):[]);}catch{}}};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[]);
+ const toggle=id=>{setSaved(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];try{localStorage.setItem('mystay-favorites',JSON.stringify(next));}catch{}return next;});};
+ useEffect(()=>{const pref=matchMedia('(prefers-reduced-motion: reduce)');const setup=()=>{lenis.current?.destroy();lenis.current=pref.matches?null:new Lenis({autoRaf:true,anchors:{offset:-110},duration:1.05,smoothWheel:true});};setup();pref.addEventListener('change',setup);return()=>{pref.removeEventListener('change',setup);lenis.current?.destroy();};},[pathname]);
+ useEffect(()=>{setMenu(false);},[pathname]);
+ const links=[['/phong','Chọn phòng'],['/gioi-thieu','Về MyStay'],['/tin-tuc','Tin tức & cảm hứng']];
+ return <FavoritesContext.Provider value={{saved,toggle}}><a href="#main-content" className="skip-link">Đến nội dung chính</a><header className="site-header"><Link href="/" className="logo" aria-label="MyStay — Trang chủ">MyStay<span>®</span></Link><nav id="main-navigation" aria-label="Điều hướng chính" className={menu?'open':''}>{links.map(([href,label])=><Link key={href} href={href} aria-current={pathname.startsWith(href)?'page':undefined} onClick={()=>setMenu(false)}>{label}</Link>)}</nav><Button asChild variant="ghost" className="saved"><Link href="/phong?yeu-thich=1" aria-label={`Đã lưu ${saved.length} căn nhà`}><Heart size={18}/><span>Đã lưu ({saved.length})</span></Link></Button><Button variant="ghost" size="icon" className="mobile-menu" aria-label={menu?'Đóng menu':'Mở menu'} aria-expanded={menu} aria-controls="main-navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</Button></header>{children}<footer className="site-footer"><div className="footer-top"><div><Link href="/" className="logo">MyStay<span>®</span></Link><p>Ở chậm lại. Gần nhau hơn.</p><p className="muted">Những chốn nghỉ nhỏ, cho những ngày thật rộng.</p></div><div><strong>Khám phá</strong><Link href="/phong">Tất cả phòng</Link><Link href="/phong?yeu-thich=1">Nhà đã lưu</Link><Link href="/tin-tuc">Tin tức & cảm hứng</Link></div><div><strong>MyStay</strong><Link href="/gioi-thieu">Câu chuyện của chúng mình</Link><Link href="/gioi-thieu#faq">Câu hỏi thường gặp</Link><Link href="/gioi-thieu#lien-he">Kết nối với MyStay</Link></div><div><strong>Điểm đến</strong>{['Đà Lạt','Bảo Lộc','Măng Đen'].map(area=><Link key={area} href={`/phong?diem-den=${encodeURIComponent(area)}`}>{area} <ArrowUpRight size={13}/></Link>)}</div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} MyStay · Bản trải nghiệm, dữ liệu mẫu.</span><Button variant="ghost" onClick={()=>{if(lenis.current)lenis.current.scrollTo(0);else window.scrollTo({top:0});}}>Về đầu trang <ArrowUp size={16}/></Button></div></footer></FavoritesContext.Provider>;
+}

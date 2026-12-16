@@ -1,28 +1,42 @@
-# MyStay Homestay — Next.js
+# MyStay — Next.js
 
-Frontend React sử dụng Next.js App Router, render HTML nội dung trang chủ ở server, giữ tìm kiếm và yêu thích tương tác trên client.
+Frontend homestay với Next.js App Router, Google Sans self-host, tông cam nhẹ, container 1440px, banner full width, header kính mờ và Lenis (tôn trọng giảm chuyển động).
 
-## Chạy
+## Chạy từ thư mục gốc repo
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-Production: `pnpm build` rồi `pnpm start` (Node.js >= 20.9).
+Kiểm tra logic lọc phòng, URL và lưu trú: `pnpm test` (4 nhóm kiểm thử).
+
+http://localhost:3456 · Production: `pnpm build` rồi `pnpm start`.
+
+## Các trang và luồng chính
+
+- `/`: trang chủ, chọn ngày/số khách và đi đến danh sách phòng. Đã bỏ bộ chọn điểm đến khỏi thanh tìm kiếm trang chủ.
+- `/gioi-thieu`: câu chuyện, triết lý, điểm đến, hướng dẫn, FAQ accordion và form lưu lời nhắn nháp trên trình duyệt.
+- `/phong`: 8 phòng mẫu; tìm kiếm không dấu, điểm đến, loại nhà, sức chứa, giá, tiện nghi, yêu thích, sắp xếp, phân trang, bản đồ khu vực và ngày lưu trú. Bộ lọc được đồng bộ URL, có thể sao chép và mở lại.
+- `/phong/[slug]`: bộ ảnh trong dialog, tiện nghi, quy định, bản đồ, chia sẻ, yêu thích, phòng liên quan và bảng tính giá. Lưu/xóa dự định trong localStorage hoặc tải `.txt`. Kiểm tra ngày, tối đa 30 đêm và sức chứa.
+- `/tin-tuc`: 6 bài viết; tìm kiếm, chuyên mục và phân trang.
+- `/tin-tuc/[slug]`: bài đầy đủ, mục lục, chia sẻ, bài liên quan và schema BlogPosting.
+- Trang 404 cho địa chỉ phòng/bài viết không tồn tại.
+
+## Component
+
+Component có thể chỉnh sửa trong `src/components/ui/`, theo cấu trúc shadcn: Button (Slot/CVA), Input, Textarea, Card, Badge, Select/Popover/Dialog/Accordion (Radix), Calendar (React Day Picker). CSS custom đồng bộ MyStay trong `src/style.css`.
+
+Guest Picker có preset, tăng/giảm và nhập số nguyên 1–20. Date Picker có lịch tiếng Việt, hiển thị dd/mm/yyyy và nhập tay (tự thêm dấu `/`, kiểm tra ngày thật và ngày tối thiểu).
 
 ## SEO
 
-Có title/description tiếng Việt, canonical, Open Graph, Twitter card, ảnh chia sẻ sinh tại `/opengraph-image`, WebSite JSON-LD, `/sitemap.xml` và `/robots.txt`.
+Có title/description/canonical riêng từng trang, Open Graph, Twitter card, ảnh chia sẻ, JSON-LD WebSite và BlogPosting, HTML SSR/SSG, sitemap chứa các trang/phòng/bài viết.
 
-Đặt `NEXT_PUBLIC_SITE_URL` thành domain HTTPS thật **trước khi build** để canonical và sitemap đúng. Xem `.env.example`. Khi chưa đặt domain, robots chặn index và sitemap rỗng để tránh index URL localhost. Không thêm schema đánh giá, tồn phòng hay giá bán vì hiện chỉ có dữ liệu mẫu.
+Đặt `NEXT_PUBLIC_SITE_URL` thành domain HTTPS thật trong `frontend/.env.local` **trước khi build**. Khi chưa cấu hình, robots/meta chặn index và sitemap rỗng để tránh index localhost. Không có rating, giá chào bán hay tồn phòng giả trong schema.
 
-Có lọc điểm đến/loại nhà, yêu thích lưu trong trình duyệt, xem chi tiết và tính giá theo ngày. Chưa có API phòng trống, đăng nhập, tạo booking hoặc thanh toán. Ảnh dùng Unsplash, font Google Sans được self-host trong repo.
+## Phạm vi dữ liệu
 
-Có thể chạy các lệnh pnpm từ thư mục gốc repo hoặc frontend.
+Đây là frontend trải nghiệm: phòng, tiện nghi, giá và nội dung lưu trú là dữ liệu mẫu; ảnh Unsplash là ảnh minh họa. Bản đồ OpenStreetMap dùng tọa độ trung tâm điểm đến, không phải vị trí cơ sở. Link chỉ đường Google Maps cũng đi đến khu vực đó.
 
-Development và production chạy tại http://localhost:3456.
-
-Giao diện tông cam nhẹ, Google Sans local (giấy phép OFL kèm theo), Lenis cuộn mượt và tôn trọng prefers-reduced-motion. Ô ngày hiển thị dd/mm/yyyy, mở Calendar trong Popover theo cấu trúc shadcn (Radix + React Day Picker), tùy chỉnh CSS tông cam và locale tiếng Việt; ngày trả phòng tối thiểu là ngày sau nhận phòng.
-
-Container nội dung và header tối đa 1440px, căn giữa và có khoảng đệm mobile; banner full width. UI primitives nằm trong `src/components/ui/`.
+Chưa có database, CMS, đăng nhập, API tồn phòng, gửi yêu cầu đến chủ nhà, gửi email hoặc thanh toán. Dự định lưu trú, yêu thích và bản nháp lời nhắn chỉ lưu ở trình duyệt, không xác nhận/giữ phòng. Tổng giá chỉ gồm giá mẫu mỗi đêm, chưa tính thuế/phụ phí.
