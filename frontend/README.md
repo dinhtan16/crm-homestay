@@ -43,7 +43,7 @@ Chưa có database, CMS, đăng nhập, API tồn phòng, gửi yêu cầu đế
 
 ## Motion, carousel và trạng thái tải
 
-- Header dùng `Glass` từ package chính thức `glisse`, variant `clear`, không co giãn toàn header khi bấm. Mobile và chế độ giảm chuyển động tắt khúc xạ nặng; hệ thống giảm độ trong suốt có nền thay thế.
+- Header dùng `Glass` từ package chính thức `glisse`, variant `clear`, Dispersion `1.4`, Frost `1px`, Bend `2.3`, không co giãn toàn header khi bấm. Mobile và chế độ giảm chuyển động tắt khúc xạ nặng; hệ thống giảm độ trong suốt có nền thay thế.
 - Carousel custom theo cấu trúc shadcn, dùng Embla: vuốt tay, bàn phím, nút trước/sau, chỉ báo vị trí. Có ở phòng nổi bật, tin tức trang chủ và gallery phòng; không tự chạy.
 - Accordion animate chiều cao Radix; popover, select, dialog và panel mobile có motion mở/đóng ngắn. Kết quả lọc/phân trang thay đổi chiều cao qua ResizeObserver để dịch chuyển mềm hơn.
 - Khung ảnh, nút lưu, bộ đếm và bảng tính giá giữ kích thước. Popup khóa cuộn dùng scrollbar ổn định. Mobile dùng font input 16px để tránh trình duyệt tự zoom.
