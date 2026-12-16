@@ -1,7 +1,10 @@
-import { siteUrl, isPublicSite } from '../src/site';
+import { siteUrl, isPublicSite } from "../src/site";
 export default function robots() {
   return {
-    rules: { userAgent: '*', ...(isPublicSite ? { allow: '/' } : { disallow: '/' }) },
+    rules: {
+      userAgent: "*",
+      ...(isPublicSite ? { allow: "/" } : { disallow: "/" }),
+    },
     ...(isPublicSite ? { sitemap: `${siteUrl}/sitemap.xml` } : {}),
   };
 }
